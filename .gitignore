@@ -1,3 +1,17 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+*.translation
+
+# Temporary files
+*.tmp
+*.TMP
+
+# Kenney
+assets/**/Previews/
+assets/**/Preview*.png
+assets/**/Preview*.png.import
+assets/**/Overview.html
+assets/**/*.url
+assets/**/*.obj
+assets/**/*.fbx

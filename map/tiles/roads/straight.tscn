@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b6pc3pk1rpthb"]
+
+[ext_resource type="PackedScene" uid="uid://shh6m73qi88o" path="res://assets/kenney_city-kit-roads/Models/GLB format/road-straight.glb" id="1_v5bfq"]
+
+[node name="Straight" type="Node3D" unique_id=1451610318]
+
+[node name="road-straight2" parent="." unique_id=1980067588 instance=ExtResource("1_v5bfq")]
