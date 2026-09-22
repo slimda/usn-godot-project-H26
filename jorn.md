@@ -1,0 +1,10 @@
+Session based time and task tracking
+20.09.26 3 timer research ( lest igjennom "Godot 4 for Beginners")
+22.09.26 6 timer research/coding og init av prosjektet i git
+læring om godot scenes, gdscript og prosjekt struktur.
+22.09.26 8 timer started prototype av map generation med et tile/grid basert system
+23.09.26 4 timer struggling with the generation logic.
+24.09.26 1 timer struggling with the generation and alignment logic.
+24.09.26 2 timer struggling with the generation and alignment logic.
+24.09.26 2 timer struggling with the generation and alignment logic.
+26.09.26 4 timer tile alignment

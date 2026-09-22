@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://b68tvmrwdxnct"]
+
+[ext_resource type="PackedScene" uid="uid://gcgu6qu0mrkw" path="res://assets/kenney_car-kit/Models/GLB format/ambulance.glb" id="1_hpnab"]
+[ext_resource type="PackedScene" uid="uid://cbnpcaoblnpv1" path="res://assets/kenney_car-kit/Models/GLB format/delivery-flat.glb" id="2_obav5"]
+[ext_resource type="PackedScene" uid="uid://cjepgd1jpqajr" path="res://assets/kenney_car-kit/Models/GLB format/delivery.glb" id="3_rbsxt"]
+[ext_resource type="PackedScene" uid="uid://cwu88s2aschqu" path="res://assets/kenney_car-kit/Models/GLB format/firetruck.glb" id="4_frw60"]
+[ext_resource type="PackedScene" uid="uid://ewhohynhmyiy" path="res://assets/kenney_car-kit/Models/GLB format/garbage-truck.glb" id="5_6n4j8"]
+[ext_resource type="PackedScene" uid="uid://ctfixmwu7alaj" path="res://assets/kenney_car-kit/Models/GLB format/hatchback-sports.glb" id="6_agqax"]
+[ext_resource type="PackedScene" uid="uid://cpfvu2rqvrdru" path="res://assets/kenney_car-kit/Models/GLB format/kart-oobi.glb" id="7_ixv8a"]
+[ext_resource type="PackedScene" uid="uid://c0665pyrxr4io" path="res://assets/kenney_car-kit/Models/GLB format/police.glb" id="8_7xbld"]
+[ext_resource type="PackedScene" uid="uid://d2nyhq68atxdh" path="res://assets/kenney_car-kit/Models/GLB format/race-future.glb" id="9_aiswn"]
+[ext_resource type="PackedScene" uid="uid://bg6kn8j7gc2ck" path="res://assets/kenney_car-kit/Models/GLB format/race.glb" id="10_1nolq"]
+[ext_resource type="PackedScene" uid="uid://bvllsq6a7dclb" path="res://assets/kenney_car-kit/Models/GLB format/sedan-sports.glb" id="11_bwgmc"]
+[ext_resource type="PackedScene" uid="uid://cahg4484h7f43" path="res://assets/kenney_car-kit/Models/GLB format/sedan.glb" id="12_2ol8w"]
+[ext_resource type="PackedScene" uid="uid://ywelms8qv8js" path="res://assets/kenney_car-kit/Models/GLB format/suv-luxury.glb" id="13_3mnrf"]
+[ext_resource type="PackedScene" uid="uid://byn2i2fbe1re4" path="res://assets/kenney_car-kit/Models/GLB format/suv.glb" id="14_7odok"]
+[ext_resource type="PackedScene" uid="uid://dnqf50j1ba4om" path="res://assets/kenney_car-kit/Models/GLB format/taxi.glb" id="15_dkeym"]
+[ext_resource type="PackedScene" uid="uid://cxkayomisr4da" path="res://assets/kenney_car-kit/Models/GLB format/tractor-police.glb" id="16_1qhtx"]
+[ext_resource type="PackedScene" uid="uid://diqds4q1t0b6k" path="res://assets/kenney_car-kit/Models/GLB format/tractor-shovel.glb" id="17_88kdc"]
+[ext_resource type="PackedScene" uid="uid://bd30rycemj3hc" path="res://assets/kenney_car-kit/Models/GLB format/tractor.glb" id="18_v5ouk"]
+[ext_resource type="PackedScene" uid="uid://bkyei1yjjluht" path="res://assets/kenney_car-kit/Models/GLB format/truck-flat.glb" id="19_dyl1i"]
+[ext_resource type="PackedScene" uid="uid://cfk0x6k551tws" path="res://assets/kenney_car-kit/Models/GLB format/truck.glb" id="20_w4gp5"]
+[ext_resource type="PackedScene" uid="uid://dauvcmlbnfma2" path="res://assets/kenney_car-kit/Models/GLB format/van.glb" id="21_k2wss"]
+[ext_resource type="PackedScene" uid="uid://bgfdigaknlids" path="res://assets/kenney_city-kit-suburban_20/Models/GLB format/building-type-s.glb" id="22_846x3"]
+[ext_resource type="PackedScene" uid="uid://6uqto4kg7ali" path="res://assets/kenney_city-kit-suburban_20/Models/GLB format/building-type-q.glb" id="23_ol0eo"]
+[ext_resource type="PackedScene" uid="uid://ca7ietdsciv2a" path="res://assets/kenney_city-kit-suburban_20/Models/GLB format/building-type-l.glb" id="24_5mk6u"]
+[ext_resource type="PackedScene" uid="uid://bmb6lf6ktgp7" path="res://assets/kenney_city-kit-suburban_20/Models/GLB format/building-type-j.glb" id="25_s5vbr"]
+
+[node name="Delete" type="Node3D" unique_id=198685325]
+
+[node name="ambulance" parent="." unique_id=887808615 instance=ExtResource("1_hpnab")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1145835, 0, -0.18674016)
+
+[node name="delivery-flat" parent="." unique_id=98757314 instance=ExtResource("2_obav5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38680565, -1.1920929e-07, -0.3491342)
+
+[node name="delivery" parent="." unique_id=1900290210 instance=ExtResource("3_rbsxt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2384453, 0, -0.33191943)
+
+[node name="firetruck" parent="." unique_id=2080701935 instance=ExtResource("4_frw60")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8814554, 0, -0.24994755)
+
+[node name="garbage-truck" parent="." unique_id=953755690 instance=ExtResource("5_6n4j8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9082494, 0, 0.1834917)
+
+[node name="hatchback-sports" parent="." unique_id=1364159547 instance=ExtResource("6_agqax")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3879013, 0, 0.05724621)
+
+[node name="kart-oobi2" parent="." unique_id=1513842902 instance=ExtResource("7_ixv8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.349881, 0, 0.6396642)
+
+[node name="police" parent="." unique_id=142704376 instance=ExtResource("8_7xbld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0116532, 0, 3.469769)
+
+[node name="race-future" parent="." unique_id=1231072941 instance=ExtResource("9_aiswn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18896246, 0, 3.8543978)
+
+[node name="race" parent="." unique_id=660935930 instance=ExtResource("10_1nolq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5424173, 0, 3.932334)
+
+[node name="sedan-sports" parent="." unique_id=1984450688 instance=ExtResource("11_bwgmc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7173119, 0, 3.9853811)
+
+[node name="sedan" parent="." unique_id=509398931 instance=ExtResource("12_2ol8w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.363038, 0, 4.046034)
+
+[node name="suv-luxury" parent="." unique_id=501466445 instance=ExtResource("13_3mnrf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2490587, 0, 3.857759)
+
+[node name="suv" parent="." unique_id=1001443728 instance=ExtResource("14_7odok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.927132, 0, 3.9431975)
+
+[node name="taxi" parent="." unique_id=1635899033 instance=ExtResource("15_dkeym")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8226483, 0, 6.856027)
+
+[node name="tractor-police" parent="." unique_id=1016994394 instance=ExtResource("16_1qhtx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13367987, 0, 7.003434)
+
+[node name="tractor-shovel" parent="." unique_id=865145066 instance=ExtResource("17_88kdc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5329214, 0, 6.954838)
+
+[node name="tractor" parent="." unique_id=1563167534 instance=ExtResource("18_v5ouk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4526887, 0, 7.07747)
+
+[node name="truck-flat" parent="." unique_id=971475935 instance=ExtResource("19_dyl1i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.291541, 0, 7.069583)
+
+[node name="truck" parent="." unique_id=1508151607 instance=ExtResource("20_w4gp5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2830586, 0, 7.1037908)
+
+[node name="van" parent="." unique_id=934390940 instance=ExtResource("21_k2wss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.86307, 0, 6.9374905)
+
+[node name="building-type-s2" parent="." unique_id=725762285 instance=ExtResource("22_846x3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8485408, 0, 9.874754)
+
+[node name="building-type-q2" parent="." unique_id=2107736481 instance=ExtResource("23_ol0eo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9014382, 0, 10.350649)
+
+[node name="building-type-l2" parent="." unique_id=1416725380 instance=ExtResource("24_5mk6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.032463, 0, 10.288834)
+
+[node name="building-type-j2" parent="." unique_id=835113476 instance=ExtResource("25_s5vbr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.071231, 0, 9.568638)

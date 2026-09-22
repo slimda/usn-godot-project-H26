@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cjxyxf1v37jaa"]
+
+[ext_resource type="Script" uid="uid://dndxhqrv883r7" path="res://map/tiles/map_tile.gd" id="1_g1ra8"]
+
+[node name="MasterTile" type="Node3D" unique_id=771782207]
+script = ExtResource("1_g1ra8")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bers361p0hut8"]
+
+[sub_resource type="TextMesh" id="TextMesh_03h0k"]
+text = "T"
+
+[node name="Donut" type="Node3D" unique_id=1142231294]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1815553746]
+mesh = SubResource("TextMesh_03h0k")
