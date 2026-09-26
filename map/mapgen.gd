@@ -66,8 +66,21 @@ func _place_tile(tile : MapTile, location : Vector2i, root : bool = false) -> bo
 		
 		if root:
 			open_connectors.append_array(tile.data.scene_connections)
-		#else:
-			#remove the connection we use and add the rest.
+		else:
+			var cons : Array[connector]
+			var skipFirst : bool = true
+			for connect in tile.data.scene_connections:
+				if skipFirst:
+					skipFirst = false
+					continue
+				var i : connector = connector.new(
+					location + tile.get_connector_position(connect),
+					tile.get_connector_direction(connect),
+					false
+				)
+				cons.append(i)
+				
+			open_connectors.append_array(cons)
 		return true
 	else: return false
 

@@ -7,3 +7,8 @@ extends Resource
 @export var direction: Vector2i
 ## has this been used?
 @export var occupied: bool
+
+func _init(position: Vector2i = Vector2i.ZERO, direction: Vector2i = Vector2i.ZERO, occupied: bool = false) -> void:
+	self.position = position
+	self.direction = direction
+	self.occupied = occupied

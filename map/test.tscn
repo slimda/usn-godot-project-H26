@@ -4,8 +4,8 @@
 
 [node name="Test" type="Node3D" unique_id=1578156852]
 script = ExtResource("1_03h0k")
-gen_amount = 1
+gen_amount = 7
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1170492099]
-transform = Transform3D(0.9541404, 0.0889988, -0.28582388, 0, 0.9547849, 0.29729745, 0.29935944, -0.2836635, 0.9109989, 0.09000909, 1.3985863, 2.9969316)
+transform = Transform3D(0.9541404, 0.17811935, -0.24060252, 0, 0.8037245, 0.5950016, 0.29935944, -0.5677151, 0.7668661, -2.0722432, 4.3139844, 5.460258)
 current = true
