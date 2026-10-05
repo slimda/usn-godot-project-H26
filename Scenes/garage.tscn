@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dv5xtxs0ldebq"]
+
+[ext_resource type="Script" uid="uid://3rkpt1s36dd2" path="res://Scripts/garage.gd" id="1_0nu3q"]
+
+[node name="Garage" type="Node" unique_id=310261337]
+script = ExtResource("1_0nu3q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1776362444]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=765533708]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MoneyLabel" type="Label" parent="CanvasLayer/Control" unique_id=1199572429]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=275725591]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 43.0
+offset_right = 600.0
+offset_bottom = 476.0
+
+[node name="StatsPanel" type="Panel" parent="CanvasLayer/Control/HBoxContainer" unique_id=1184283877]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/StatsPanel" unique_id=2074784291]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 43.0
+offset_right = 120.0
+offset_bottom = 174.0
+
+[node name="EngineLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/VBoxContainer" unique_id=713832944]
+layout_mode = 2
+text = "Engine: 1"
+
+[node name="TireLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/VBoxContainer" unique_id=1013612265]
+layout_mode = 2
+text = "Tire: 1"
+
+[node name="ArmorLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/VBoxContainer" unique_id=810423054]
+layout_mode = 2
+text = "Armor: 1"
+
+[node name="WeaponLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/VBoxContainer" unique_id=1288720226]
+layout_mode = 2
+text = "Weapon: 1"
+
+[node name="UpgradePanel2" type="Panel" parent="CanvasLayer/Control/HBoxContainer" unique_id=1852644973]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel2" unique_id=133576353]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 7.0
+offset_right = 524.0
+offset_bottom = 143.0
+
+[node name="EngineBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer" unique_id=1534187769]
+layout_mode = 2
+text = "Upgrade Engine"
+
+[node name="TireBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer" unique_id=1965874143]
+layout_mode = 2
+text = "Upgrade Tires"
+
+[node name="ArmorBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer" unique_id=1265870366]
+layout_mode = 2
+text = "Upgrade Armor"
+
+[node name="WeaponBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer" unique_id=932001330]
+layout_mode = 2
+text = "Upgrade Weapons"
+
+[node name="StartRaceButton" type="Button" parent="CanvasLayer/Control" unique_id=729066023]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 365.0
+offset_right = 291.0
+offset_bottom = 396.0
+text = "Next Race"
+
+[node name="QuitToMenuButton" type="Button" parent="CanvasLayer/Control" unique_id=511438043]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 367.0
+offset_right = 422.0
+offset_bottom = 398.0
+text = "Quit Game"
+
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer/EngineBuyButton" to="." method="_on_engine_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer/TireBuyButton" to="." method="_on_tire_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer/ArmorBuyButton" to="." method="_on_armor_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel2/VBoxContainer/WeaponBuyButton" to="." method="_on_weapon_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/StartRaceButton" to="." method="_on_start_race_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/QuitToMenuButton" to="." method="_on_quit_to_menu_button_pressed"]

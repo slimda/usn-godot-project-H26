@@ -10,18 +10,19 @@ config_version=5
 
 [application]
 
-config/name="CyborgRallyEvolution"
-config/features=PackedStringArray("4.7", "Mobile")
+config/name="Rogue Rally"
+run/main_scene="uid://cebkihuwpub7s"
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://b4ixu2fb8nvrk"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[dotnet]
-
-project/assembly_name="CyborgRallyEvolution"
 
 [physics]
 
@@ -30,4 +31,5 @@ project/assembly_name="CyborgRallyEvolution"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="mobile"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
