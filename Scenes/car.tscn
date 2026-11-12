@@ -1,15 +1,13 @@
 [gd_scene format=3 uid="uid://dyr3mx6jnbe08"]
 
 [ext_resource type="Script" uid="uid://85vdemmgkhd8" path="res://Scripts/car.gd" id="1_go66d"]
-[ext_resource type="PackedScene" uid="uid://do26j6hcwgtmb" path="res://assets/Free Low Poly Vehicles Pack by Rgsdev/Sedan/Sedan.fbx" id="1_wqo35"]
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_8ccsd"]
 size = Vector3(2.403267, 2.013626, 5.182976)
 
 [node name="Car" type="CharacterBody3D" unique_id=1476997022]
 script = ExtResource("1_go66d")
 
-[node name="Sedan" parent="." unique_id=1369916208 instance=ExtResource("1_wqo35")]
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1369916208]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1499305290]

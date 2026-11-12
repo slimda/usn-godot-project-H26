@@ -1,15 +1,121 @@
+class_name RallyCar
 extends CharacterBody3D
 
-@export var acceleration := 12.0
-@export var braking := 30.0
-@export var coasting_drag := 6.0
-@export var max_forward_speed := 25.0
-@export var max_reverse_speed := 8.0
-@export var steering_rate := 1.8
+signal durability_changed(current: float, maximum: float)
 
+const SPEED_SCALE := 0.25
+const ACCELERATION_SCALE := 1.2
+const HANDLING_SCALE := 0.18
+const LATERAL_GRIP_RATE := 14.0
+const MINIMUM_DAMAGING_IMPACT_SPEED := 5.0
+const COLLISION_DAMAGE_SCALE := 0.1
+const COLLISION_COOLDOWN := 0.75
+
+@onready var visual_root: Node3D = $VisualRoot
+
+var acceleration := 12.0
+var braking := 30.0
+var coasting_drag := 6.0
+var max_forward_speed := 25.0
+var max_reverse_speed := 8.0
+var steering_rate := 1.8
+var grip := 0.65
 var forward_speed := 0.0
+var lateral_speed := 0.0
+var max_durability := 100.0
+var durability := 100.0
+var race_active := false
+var collision_cooldown := 0.0
+
+func configure(owned_car: OwnedCar) -> void:
+	if owned_car == null or owned_car.definition == null:
+		push_error("Cannot configure the race car without an owned car definition.")
+		return
+
+	var definition := owned_car.definition
+	max_forward_speed = owned_car.get_speed() * SPEED_SCALE
+	max_reverse_speed = max_forward_speed * 0.32
+	acceleration = owned_car.get_acceleration() * ACCELERATION_SCALE
+	steering_rate = owned_car.get_handling() * HANDLING_SCALE
+	grip = owned_car.get_grip()
+	max_durability = owned_car.get_armor()
+	durability = max_durability
+	_load_car_model(
+		definition.model_scene_path,
+		definition.model_scale,
+		definition.body_color_material_name,
+		owned_car.get_color()
+	)
+	durability_changed.emit(durability, max_durability)
+
+func _load_car_model(
+	scene_path: String,
+	model_scale: float,
+	body_color_material_name: String,
+	body_color: Color
+) -> void:
+	if scene_path.is_empty():
+		push_error("The selected car has no model scene configured.")
+		return
+
+	var model_scene := load(scene_path) as PackedScene
+	if model_scene == null:
+		push_error("Could not load car model scene: " + scene_path)
+		return
+
+	for child in visual_root.get_children():
+		visual_root.remove_child(child)
+		child.queue_free()
+
+	var model := model_scene.instantiate() as Node3D
+	if model == null:
+		push_error("The configured car model root must be a Node3D: " + scene_path)
+		return
+	model.scale = Vector3.ONE * model_scale
+	_apply_body_color(model, body_color_material_name, body_color)
+	visual_root.add_child(model)
+
+func _apply_body_color(root: Node, material_name: String, color: Color) -> void:
+	if material_name.is_empty():
+		push_error("The selected car has no body color material configured.")
+		return
+
+	var pending: Array[Node] = [root]
+	var material_found := false
+	while not pending.is_empty():
+		var node: Node = pending.pop_back()
+		if node is MeshInstance3D:
+			var mesh_instance := node as MeshInstance3D
+			if mesh_instance.mesh != null:
+				for surface_index in range(mesh_instance.mesh.get_surface_count()):
+					var material := mesh_instance.mesh.surface_get_material(surface_index)
+					if material == null or material.resource_name != material_name:
+						continue
+					var colored_material := material.duplicate() as StandardMaterial3D
+					if colored_material == null:
+						push_error("Car paint material must be a StandardMaterial3D: " + material_name)
+						continue
+					colored_material.albedo_color = color
+					mesh_instance.set_surface_override_material(surface_index, colored_material)
+					material_found = true
+		pending.append_array(node.get_children())
+
+	if not material_found:
+		push_error("Could not find car paint material '%s' in model %s." % [material_name, root.name])
+
+func set_race_active(active: bool) -> void:
+	race_active = active and durability > 0.0
+	if not race_active:
+		forward_speed = 0.0
+		lateral_speed = 0.0
+		velocity = Vector3.ZERO
 
 func _physics_process(delta: float) -> void:
+	if not race_active:
+		velocity = Vector3.ZERO
+		return
+
+	collision_cooldown = maxf(0.0, collision_cooldown - delta)
 	var throttle := Input.get_axis("reverse", "accelerate")
 
 	if throttle != 0.0:
@@ -29,5 +135,34 @@ func _physics_process(delta: float) -> void:
 		rotation.y -= steering * steering_rate * speed_fraction * signf(forward_speed) * delta
 
 	var forward_direction := -global_transform.basis.z
-	velocity = forward_direction * forward_speed
+	var right_direction := global_transform.basis.x
+	lateral_speed = velocity.dot(right_direction)
+	_apply_lateral_grip(delta)
+	velocity = forward_direction * forward_speed + right_direction * lateral_speed
+	var impact_velocity := velocity
 	move_and_slide()
+
+	for collision_index in range(get_slide_collision_count()):
+		var collision := get_slide_collision(collision_index)
+		_apply_collision_damage(collision.get_normal(), impact_velocity)
+
+func _apply_lateral_grip(delta: float) -> void:
+	lateral_speed *= exp(-LATERAL_GRIP_RATE * grip * delta)
+
+func _apply_collision_damage(collision_normal: Vector3, impact_velocity: Vector3) -> void:
+	if collision_cooldown > 0.0 or collision_normal.is_zero_approx():
+		return
+
+	var normal := collision_normal.normalized()
+	if absf(normal.y) >= 0.7:
+		return
+
+	var impact_speed := maxf(0.0, -impact_velocity.dot(normal))
+	if impact_speed <= MINIMUM_DAMAGING_IMPACT_SPEED:
+		return
+
+	collision_cooldown = COLLISION_COOLDOWN
+	durability = maxf(0.0, durability - impact_speed * COLLISION_DAMAGE_SCALE)
+	durability_changed.emit(durability, max_durability)
+	if durability == 0.0:
+		set_race_active(false)
