@@ -1,9 +1,35 @@
 [gd_scene format=3 uid="uid://bx6j2f4jias1u"]
 
 [ext_resource type="Script" uid="uid://b00dnf0hxe7lv" path="res://Scripts/race.gd" id="1_aunb7"]
+[ext_resource type="PackedScene" uid="uid://dyr3mx6jnbe08" path="res://Scenes/car.tscn" id="2_fqxj3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fqxj3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5s3do"]
 
 [node name="Race" type="Node" unique_id=1493428935]
 script = ExtResource("1_aunb7")
+
+[node name="World" type="Node3D" parent="." unique_id=1441343402]
+
+[node name="Car" parent="World" unique_id=1476997022 instance=ExtResource("2_fqxj3")]
+
+[node name="Camera3D" type="Camera3D" parent="World/Car" unique_id=1791458736]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 18, 10)
+current = true
+
+[node name="Ground" type="StaticBody3D" parent="World" unique_id=2061019225]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Ground" unique_id=497163418]
+transform = Transform3D(100, 0, 0, 0, 0.2, 0, 0, 0, 100, 0, 0, 0)
+mesh = SubResource("PlaneMesh_fqxj3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground" unique_id=1530531232]
+transform = Transform3D(100, 0, 0, 0, 0.2, 0, 0, 0, 100, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_5s3do")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=881712158]
+transform = Transform3D(0.7219925, -0.14910488, 0.67564386, -0.41570458, 0.6871247, 0.5958601, -0.55309725, -0.71107477, 0.43411532, 5.383143, 6.9562187, 3.8386142)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1779356256]
 

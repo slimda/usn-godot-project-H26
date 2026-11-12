@@ -1,3 +1,5 @@
+# race.gd
+
 extends Node
 
 @onready var status_label = $CanvasLayer/Control/VBoxContainer/RacestatusLabel
@@ -16,7 +18,9 @@ func _on_start_race_button_pressed() -> void:
 	end_button.visible = true
 
 func _on_end_race_button_pressed() -> void:
-	status_label.text = "Race finished"
+	var prize: int = GameManager.EASY_RACE
+	GameManager.award_race_prize(prize)
+	status_label.text = "Race finished, Prize of ₡" + str(prize) + " awarded"
 	end_button.visible = false
 	return_button.visible = true
 
