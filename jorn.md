@@ -8,3 +8,5 @@ læring om godot scenes, gdscript og prosjekt struktur.
 24.09.26 2 timer struggling with the generation and alignment logic.
 24.09.26 2 timer struggling with the generation and alignment logic.
 26.09.26 4 timer tile alignment
+21.11.26 7 timer refactoring and working on loop logic
+22.11.26 14 timer making the map tile loops logic

@@ -1,94 +1,123 @@
 extends Node3D
 
-const SPAWN_FOLDER := "res://map/tiles"
+const SPAWN_FOLDER := "res://map/tiles/roads"
+const LoopPathfinder = preload("res://map/loop_pathfinder.gd")
 
 var spawnable_scenes: Array[PackedScene] = []
+var grid: Array[Vector2i] = []
+var open_connectors: Array[connector] = []
+var placed_tiles: Array[MapTile] = []
+var _occupied: Dictionary = {}
+var _pathfinder := LoopPathfinder.new()
+var _return_route: Array = []
 
-var grid : Array[Vector2i]
-var open_connectors : Array[connector]
-var placed_tiles : Array[MapTile]
+## Tiles to place randomly, including the start. Closing tiles are added afterward.
+@export_range(0, 1000) var gen_amount: int = 7
 
-@export var gen_amount: int
-
-const donut : PackedScene = preload("res://map/donut.tscn")
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if gen_amount <= 0:
+		return
 	_load_scenes_recursive(SPAWN_FOLDER)
-	
-	for n in gen_amount:
-		_spawn_random_scene()
-		
-func _spawn_random_scene() -> Node:
-	if spawnable_scenes.is_empty():
-		return null
-	var scene: PackedScene = spawnable_scenes.pick_random()
-	var instance := scene.instantiate() as MapTile # cast as MapTile so we know it's values/functions.
-	if grid.is_empty():
-		_place_tile(instance ,Vector2i(0,0), true)
-	else:
-		var con : connector = open_connectors.pop_back()
-		var placement : Vector2i
-		# get 
-		var thiscon : connector = instance.data.scene_connections[0]
-		var safety := 0
-		while instance.get_connector_direction(thiscon) != -con.direction:
-			instance.rotate_clockwise()
-			safety+=1
-			if safety >= 4:
-				return null
-		# correct the position of the tile to the con
-		placement = con.position + con.direction - instance.get_connector_position(thiscon)
-		
-		_place_tile(instance,placement)
-	
-	for i in instance.data.scene_connections: # mostly for debug right now.
-		var posx := i.position.x + i.direction.x
-		var posz := i.position.y + i.direction.y
-		var this_donut := donut.instantiate() as Node3D
-		this_donut.position = Vector3i(posx,0,posz)
-		instance.add_child(this_donut)
-	return instance
+	for scene in spawnable_scenes:
+		_pathfinder.add_scene(scene)
+	# Try again if we run out of room before reaching gen_amount.
+	for attempt in 16:
+		if not _place_start():
+			push_error("No starting tile has a buildable loop with the available tiles.")
+			return
+		for n in range(1, gen_amount):
+			if _spawn_random_scene() == null:
+				break
+		if placed_tiles.size() >= gen_amount:
+			_close_loop()
+			return
+		if attempt == 15:
+			push_warning("Random growth reached only %d of %d tiles after 16 attempts; closing the loop." % [placed_tiles.size(), gen_amount])
+			_close_loop()
+			return
+		_clear_layout()
 
-func _place_tile(tile : MapTile, location : Vector2i, root : bool = false) -> bool:
-	# grid availability logic
-	var tileSize : Array[Vector2i] = tile.get_grid_positions()
-	for i in tileSize.size():
-		tileSize[i] += location
-	if root or _is_tile_available(tileSize, grid):
-		# place tile logic
-		tile.position = Vector3i(location.x, 0, location.y)
-		add_child(tile)
-		placed_tiles.append(tile)
-		grid.append_array(tileSize)
-		#for i in tile.data.scene_connections.size():
-			#tile.data.scene_connections[i] = 
-		
-		if root:
-			open_connectors.append_array(tile.data.scene_connections)
-		else:
-			var cons : Array[connector]
-			var skipFirst : bool = true
-			for connect in tile.data.scene_connections:
-				if skipFirst:
-					skipFirst = false
-					continue
-				var i : connector = connector.new(
-					location + tile.get_connector_position(connect),
-					tile.get_connector_direction(connect),
-					false
-				)
-				cons.append(i)
-				
-			open_connectors.append_array(cons)
+func _clear_layout() -> void:
+	for tile in placed_tiles:
+		tile.free()
+	placed_tiles.clear()
+	grid.clear()
+	_occupied.clear()
+	open_connectors.clear()
+	_return_route.clear()
+
+func _place_start() -> bool:
+	var choices := _pathfinder.variants.duplicate()
+	choices.shuffle()
+	for variant in choices:
+		var first := connector.new(variant.input_position, variant.input_direction)
+		var tip := connector.new(variant.output_position, variant.output_direction)
+		var occupied: Dictionary = {}
+		for cell: Vector2i in variant.cells:
+			occupied[cell] = true
+		var route := _pathfinder.find_route(tip, first, occupied)
+		if not route.found:
+			continue
+		_commit({"variant": variant, "location": Vector2i.ZERO, "cells": variant.cells, "tip": tip})
+		open_connectors.assign([first, tip])
+		_return_route = route.steps
 		return true
-	else: return false
+	return false
 
-func _is_tile_available(a: Array, b: Array) -> bool:
-	for value in a:
-		if value in b:
-			return false
-	return true
+func _spawn_random_scene() -> Node:
+	if open_connectors.size() != 2:
+		return null
+	# Try tiles in random order, with either connector as the entrance.
+	# Check that we can get back to the start, but leave that path unused for now.
+	var choices := _pathfinder.variants.duplicate()
+	choices.shuffle()
+	var tip: connector = open_connectors[1]
+	for variant in choices:
+		if variant.input_direction != -tip.direction:
+			continue
+		var step := _pathfinder.placement(variant, tip)
+		var occupied := _occupied.duplicate()
+		var available := true
+		for cell: Vector2i in step.cells:
+			if occupied.has(cell):
+				available = false
+				break
+			occupied[cell] = true
+		if not available:
+			continue
+		# Keep the loop open until we reach gen_amount.
+		if _pathfinder.connects(step.tip, open_connectors[0]):
+			continue
+		var route := _pathfinder.find_route(step.tip, open_connectors[0], occupied)
+		if not route.found:
+			continue
+		var tile := _commit(step)
+		open_connectors[1] = step.tip
+		_return_route = route.steps
+		return tile
+	return null
+
+func _close_loop() -> void:
+	# Use the return path saved after placing the last tile.
+	for step: Dictionary in _return_route:
+		_commit(step)
+		open_connectors[1] = step.tip
+	if _pathfinder.connects(open_connectors[1], open_connectors[0]):
+		open_connectors.clear()
+	_return_route.clear()
+
+func _commit(step: Dictionary) -> MapTile:
+	var tile := (step.variant.scene as PackedScene).instantiate() as MapTile
+	for turn in step.variant.turns:
+		tile.rotate_clockwise()
+	var location: Vector2i = step.location
+	tile.position = Vector3(location.x, 0, location.y)
+	add_child(tile)
+	placed_tiles.append(tile)
+	for cell: Vector2i in step.cells:
+		grid.append(cell)
+		_occupied[cell] = true
+	return tile
 
 ## dynamically load scenes at runtime. this is for generating a map from tiles.
 func _load_scenes_recursive(folder: String) -> void:
@@ -97,14 +126,12 @@ func _load_scenes_recursive(folder: String) -> void:
 		if file_name.ends_with("/"): # go into subfolders.
 			_load_scenes_recursive(path)
 			continue
-		if file_name.get_extension().to_lower() not in ["tscn","scn"]: # is a scene.
+		if file_name.get_extension().to_lower() not in ["tscn", "scn"]: # is a scene.
 			continue
-		if path == SPAWN_FOLDER.path_join("Master_Tile.tscn"): # avoid the empty base scene.
-			continue
+		#if path == SPAWN_FOLDER.path_join("Master_Tile.tscn"): # avoid the empty base scene.
+			#continue
+		#if path == SPAWN_FOLDER.path_join("StartTile.tscn"): # avoid reusing the start tile.
+			#continue
 		var scene := ResourceLoader.load(path, "PackedScene") as PackedScene
 		if scene:
 			spawnable_scenes.append(scene)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

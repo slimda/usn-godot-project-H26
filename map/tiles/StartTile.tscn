@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dea48s2xcgsby"]
+
+[ext_resource type="PackedScene" uid="uid://cjxyxf1v37jaa" path="res://map/tiles/Master_Tile.tscn" id="1_lw088"]
+[ext_resource type="Script" uid="uid://nbiwbt26r8s4" path="res://map/tiles/connector.gd" id="2_jdcs0"]
+[ext_resource type="Script" uid="uid://dtwy7g5xnvwct" path="res://map/tiles/scene_data.gd" id="3_5n5vl"]
+[ext_resource type="PackedScene" uid="uid://shh6m73qi88o" path="res://assets/kenney_city-kit-roads/Models/GLB format/road-straight.glb" id="4_3ry2n"]
+[ext_resource type="PackedScene" uid="uid://dl05gda3kcho7" path="res://assets/kenney_city-kit-roads/Models/GLB format/traffic-light.glb" id="5_wtn71"]
+[ext_resource type="PackedScene" uid="uid://dvixgfmqi7cu8" path="res://assets/kenney_city-kit-roads/Models/GLB format/road-straight-barrier.glb" id="6_gjge5"]
+[ext_resource type="Texture2D" uid="uid://b6pmld5m1r0yq" path="res://assets/kenney_pattern-pack/PNG/Default/pattern_16.png" id="7_06p4y"]
+[ext_resource type="Texture2D" uid="uid://b4nywhr0g1pip" path="res://assets/kart_start_grid_marker.png" id="8_j5ym2"]
+[ext_resource type="PackedScene" uid="uid://d2nyhq68atxdh" path="res://assets/kenney_car-kit/Models/GLB format/race-future.glb" id="9_ra7oa"]
+
+[sub_resource type="Resource" id="Resource_bv10n"]
+script = ExtResource("2_jdcs0")
+direction = Vector2i(-1, 0)
+metadata/_custom_type_script = "uid://nbiwbt26r8s4"
+
+[sub_resource type="Resource" id="Resource_7wii8"]
+script = ExtResource("2_jdcs0")
+position = Vector2i(1, 0)
+direction = Vector2i(1, 0)
+metadata/_custom_type_script = "uid://nbiwbt26r8s4"
+
+[sub_resource type="Resource" id="Resource_wox1o"]
+script = ExtResource("3_5n5vl")
+scene_grid = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0)])
+scene_connections = Array[ExtResource("2_jdcs0")]([SubResource("Resource_bv10n"), SubResource("Resource_7wii8")])
+metadata/_custom_type_script = "uid://dtwy7g5xnvwct"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w53rn"]
+albedo_texture = ExtResource("7_06p4y")
+uv1_scale = Vector3(1, 4, 0)
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7yj4l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hsoi0"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+blend_mode = 1
+albedo_texture = ExtResource("8_j5ym2")
+albedo_texture_force_srgb = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7tp4b"]
+material = SubResource("StandardMaterial3D_hsoi0")
+
+[node name="MasterTile" unique_id=771782207 instance=ExtResource("1_lw088")]
+data = SubResource("Resource_wox1o")
+
+[node name="road-straight2" parent="." index="0" unique_id=1980067588 instance=ExtResource("4_3ry2n")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="traffic-light2" parent="." index="1" unique_id=1319857049 instance=ExtResource("5_wtn71")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.016411334, 0.4503966)
+
+[node name="traffic-light3" parent="." index="2" unique_id=1932337153 instance=ExtResource("5_wtn71")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.016411334, -0.45003486)
+
+[node name="road-straight-barrier2" parent="." index="3" unique_id=1578974899 instance=ExtResource("6_gjge5")]
+transform = Transform3D(-4.371139e-08, 0, 2, 0, 1, 0, -1, 0, -8.742278e-08, 0.5, 0, 0.01)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="4" unique_id=241576633]
+transform = Transform3D(0.04739368, 0, 0, 0, 1, 0, 0, 0, 0.40418395, 1.4, 0.011, 0)
+material_override = SubResource("StandardMaterial3D_w53rn")
+mesh = SubResource("PlaneMesh_7yj4l")
+
+[node name="Node3D" type="Node3D" parent="." index="5" unique_id=216051135]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" index="0" unique_id=1797979114]
+transform = Transform3D(-4.3274273e-09, 0, -0.027, 0, 1, 0, 0.099, 0, -1.1802075e-09, 1.2000197, 0.011913702, 0.14995632)
+mesh = SubResource("PlaneMesh_7tp4b")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" index="1" unique_id=421729013]
+transform = Transform3D(-4.3274273e-09, 0, -0.027, 0, 1, 0, 0.099, 0, -1.1802075e-09, 0.99968, 0.012, -0.15)
+mesh = SubResource("PlaneMesh_7tp4b")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" index="2" unique_id=1189408938]
+transform = Transform3D(-4.3274273e-09, 0, -0.027, 0, 1, 0, 0.099, 0, -1.1802075e-09, 0.4992292, 0.012, -0.15000002)
+mesh = SubResource("PlaneMesh_7tp4b")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D" index="3" unique_id=350049424]
+transform = Transform3D(-4.3274273e-09, 0, -0.027, 0, 1, 0, 0.099, 0, -1.1802075e-09, -0.0008330941, 0.012, -0.15000004)
+mesh = SubResource("PlaneMesh_7tp4b")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D" index="4" unique_id=1824152889]
+transform = Transform3D(-4.3274273e-09, 0, -0.027, 0, 1, 0, 0.099, 0, -1.1802075e-09, 0.69976145, 0.012, 0.15)
+mesh = SubResource("PlaneMesh_7tp4b")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Node3D" index="5" unique_id=357149054]
+transform = Transform3D(-4.3274273e-09, 0, -0.027, 0, 1, 0, 0.099, 0, -1.1802075e-09, 0.19969916, 0.012, 0.15)
+mesh = SubResource("PlaneMesh_7tp4b")
+
+[node name="race-future" parent="." index="6" unique_id=1231072941 instance=ExtResource("9_ra7oa")]
+transform = Transform3D(-4.371139e-09, 0, 0.1, 0, 0.1, 0, -0.1, 0, -4.371139e-09, 1.0485816, 1.1920929e-07, 0.1546967)

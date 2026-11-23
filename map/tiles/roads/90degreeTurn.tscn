@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://nbiwbt26r8s4" path="res://map/tiles/connector.gd" id="2_025mn"]
 [ext_resource type="Script" uid="uid://dtwy7g5xnvwct" path="res://map/tiles/scene_data.gd" id="3_m6obt"]
 [ext_resource type="PackedScene" uid="uid://c4riqmg605p22" path="res://assets/kenney_city-kit-roads/Models/GLB format/road-curve.glb" id="4_sl2ee"]
+[ext_resource type="PackedScene" uid="uid://daook0os6s73" path="res://assets/kenney_city-kit-roads/Models/GLB format/road-curve-barrier.glb" id="5_m6obt"]
+[ext_resource type="PackedScene" uid="uid://p4i86jwf5kt8" path="res://assets/kenney_city-kit-roads/Models/GLB format/tile-low.glb" id="6_sl2ee"]
 
 [sub_resource type="Resource" id="Resource_bv10n"]
 script = ExtResource("2_025mn")
@@ -27,3 +29,9 @@ data = SubResource("Resource_wox1o")
 
 [node name="road-curve2" parent="." index="0" unique_id=592463018 instance=ExtResource("4_sl2ee")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
+[node name="road-curve-barrier2" parent="." index="1" unique_id=488435292 instance=ExtResource("5_m6obt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
+[node name="tile-low2" parent="." index="2" unique_id=1347869918 instance=ExtResource("6_sl2ee")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0.5, -0.015, 0.5)
