@@ -5,20 +5,24 @@ var variants: Array[Dictionary] = []
 var max_states: int = 20000
 
 func add_scene(scene: PackedScene) -> void:
+	variants.append_array(variants_for_scene(scene))
+
+func variants_for_scene(scene: PackedScene) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
 	var instance := scene.instantiate()
 	var tile := instance as MapTile
 	if tile == null:
 		instance.free()
-		return
+		return result
 	if tile.data == null or tile.data.scene_connections.size() != 2:
 		push_warning("Loop generation requires two connectors: " + scene.resource_path)
 		tile.free()
-		return
+		return result
 	for turn in 4:
 		for entry in 2:
 			var input: connector = tile.data.scene_connections[entry]
 			var output: connector = tile.data.scene_connections[1 - entry]
-			variants.append({
+			result.append({
 				"scene": scene, "turns": turn,
 				"input_position": tile.get_connector_position(input),
 				"input_direction": tile.get_connector_direction(input),
@@ -28,6 +32,7 @@ func add_scene(scene: PackedScene) -> void:
 			})
 		tile.rotate_clockwise()
 	tile.free()
+	return result
 
 func connects(a: connector, b: connector) -> bool:
 	return a.position + a.direction == b.position and a.direction == -b.direction

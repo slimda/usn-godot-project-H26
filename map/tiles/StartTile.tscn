@@ -58,7 +58,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.016411334, 0.4503966)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.016411334, -0.45003486)
 
 [node name="road-straight-barrier2" parent="." index="3" unique_id=1578974899 instance=ExtResource("6_gjge5")]
-transform = Transform3D(-4.371139e-08, 0, 2, 0, 1, 0, -1, 0, -8.742278e-08, 0.5, 0, 0.01)
+transform = Transform3D(-4.371139e-08, 0, 2, 0, 1, 0, -1, 0, -8.742278e-08, 0.5, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="4" unique_id=241576633]
 transform = Transform3D(0.04739368, 0, 0, 0, 1, 0, 0, 0, 0.40418395, 1.4, 0.011, 0)

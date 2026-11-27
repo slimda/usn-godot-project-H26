@@ -1,6 +1,7 @@
 extends Node3D
 
 const SPAWN_FOLDER := "res://map/tiles/roads"
+const START_SCENE := preload("res://map/tiles/StartTile.tscn")
 const LoopPathfinder = preload("res://map/loop_pathfinder.gd")
 
 var spawnable_scenes: Array[PackedScene] = []
@@ -47,7 +48,7 @@ func _clear_layout() -> void:
 	_return_route.clear()
 
 func _place_start() -> bool:
-	var choices := _pathfinder.variants.duplicate()
+	var choices := _pathfinder.variants_for_scene(START_SCENE)
 	choices.shuffle()
 	for variant in choices:
 		var first := connector.new(variant.input_position, variant.input_direction)
