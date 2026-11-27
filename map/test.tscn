@@ -9,3 +9,7 @@ gen_amount = 11
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1170492099]
 transform = Transform3D(0.95414037, 0.2477454, -0.1680425, 1.8626451e-09, 0.5613402, 0.82758516, 0.2993594, -0.78963244, 0.5355974, -2.925861, 8.438421, 6.759197)
 current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1281976327]
+transform = Transform3D(1, 0, 0, 0, 0.26578867, 0.96403134, 0, -0.96403134, 0.26578867, 0, 0, 0)
+light_energy = 2.283

@@ -24,6 +24,10 @@ GameManager="*uid://b4ixu2fb8nvrk"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[dotnet]
+
+project/assembly_name="CyborgRallyEvolution"
+
 [input]
 
 accelerate={
