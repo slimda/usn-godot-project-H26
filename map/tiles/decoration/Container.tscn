@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dvm3gpljubxd3"]
+
+[ext_resource type="PackedScene" uid="uid://cjxyxf1v37jaa" path="res://map/tiles/Master_Tile.tscn" id="1_fjhp2"]
+[ext_resource type="Script" uid="uid://nbiwbt26r8s4" path="res://map/tiles/connector.gd" id="2_6jwgy"]
+[ext_resource type="Script" uid="uid://dtwy7g5xnvwct" path="res://map/tiles/scene_data.gd" id="3_nkd4x"]
+[ext_resource type="PackedScene" uid="uid://p4i86jwf5kt8" path="res://assets/kenney_city-kit-roads/Models/GLB format/tile-low.glb" id="4_bci21"]
+[ext_resource type="PackedScene" uid="uid://bjs3cdfs71rja" path="res://assets/kenney_city-kit-industrial_2.0/Models/GLB format/shipping-container-a.glb" id="5_nkd4x"]
+[ext_resource type="PackedScene" uid="uid://cwblwd0wtpfwb" path="res://assets/kenney_city-kit-industrial_2.0/Models/GLB format/shipping-container-b.glb" id="6_bci21"]
+
+[sub_resource type="Resource" id="Resource_7avkn"]
+script = ExtResource("2_6jwgy")
+direction = Vector2i(1, 0)
+metadata/_custom_type_script = "uid://nbiwbt26r8s4"
+
+[sub_resource type="Resource" id="Resource_g1ra8"]
+script = ExtResource("3_nkd4x")
+scene_grid = Array[Vector2i]([Vector2i(0, 0)])
+scene_connections = Array[ExtResource("2_6jwgy")]([SubResource("Resource_7avkn")])
+metadata/_custom_type_script = "uid://dtwy7g5xnvwct"
+
+[node name="MasterTile" unique_id=771782207 instance=ExtResource("1_fjhp2")]
+data = SubResource("Resource_g1ra8")
+
+[node name="tile-low2" parent="." index="0" unique_id=1347869918 instance=ExtResource("4_bci21")]
+
+[node name="shipping-container-a2" parent="." index="1" unique_id=1583264275 instance=ExtResource("5_nkd4x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1854018, -1.1920929e-07, 0.009777784)
+
+[node name="shipping-container-b2" parent="." index="2" unique_id=1881837502 instance=ExtResource("6_bci21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22050029, 0, 0.014794767)
+
+[node name="shipping-container-b3" parent="." index="3" unique_id=1090362854 instance=ExtResource("6_bci21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009553552, 0.34612665, 0.0029895306)

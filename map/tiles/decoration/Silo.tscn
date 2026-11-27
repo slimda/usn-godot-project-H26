@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cwb5863oyrqkk"]
+
+[ext_resource type="PackedScene" uid="uid://cjxyxf1v37jaa" path="res://map/tiles/Master_Tile.tscn" id="1_jq4h8"]
+[ext_resource type="Script" uid="uid://nbiwbt26r8s4" path="res://map/tiles/connector.gd" id="2_qe843"]
+[ext_resource type="Script" uid="uid://dtwy7g5xnvwct" path="res://map/tiles/scene_data.gd" id="3_eiok5"]
+[ext_resource type="PackedScene" uid="uid://p4i86jwf5kt8" path="res://assets/kenney_city-kit-roads/Models/GLB format/tile-low.glb" id="4_62qs4"]
+[ext_resource type="PackedScene" uid="uid://dwgxf6xtlt4g1" path="res://assets/kenney_city-kit-industrial_2.0/Models/GLB format/detail-tank-large.glb" id="5_62qs4"]
+[ext_resource type="PackedScene" uid="uid://ctw51h0e5iqli" path="res://assets/kenney_city-kit-industrial_2.0/Models/GLB format/detail-tank.glb" id="6_32vv2"]
+
+[sub_resource type="Resource" id="Resource_g1ra8"]
+script = ExtResource("3_eiok5")
+scene_grid = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)])
+metadata/_custom_type_script = "uid://dtwy7g5xnvwct"
+
+[node name="MasterTile" unique_id=771782207 instance=ExtResource("1_jq4h8")]
+data = SubResource("Resource_g1ra8")
+
+[node name="tile-low2" parent="." index="0" unique_id=1347869918 instance=ExtResource("4_62qs4")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0.5, 0, 0.5)
+
+[node name="detail-tank-large2" parent="." index="1" unique_id=1231733395 instance=ExtResource("5_62qs4")]
+transform = Transform3D(-0.9412216, 0, -0.29790306, 0, 0.98724085, 0, 0.29790306, 0, -0.9412216, 0.38507974, 0, 0.34011552)
+
+[node name="detail-tank2" parent="." index="2" unique_id=1056830424 instance=ExtResource("6_32vv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9984015, 0, 1.1257027)

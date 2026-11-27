@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c34ud62q7hj4w"]
+
+[ext_resource type="PackedScene" uid="uid://cjxyxf1v37jaa" path="res://map/tiles/Master_Tile.tscn" id="1_l7naq"]
+[ext_resource type="Script" uid="uid://nbiwbt26r8s4" path="res://map/tiles/connector.gd" id="2_iq4v3"]
+[ext_resource type="Script" uid="uid://dtwy7g5xnvwct" path="res://map/tiles/scene_data.gd" id="3_skiku"]
+[ext_resource type="PackedScene" uid="uid://p4i86jwf5kt8" path="res://assets/kenney_city-kit-roads/Models/GLB format/tile-low.glb" id="4_f6ynb"]
+[ext_resource type="PackedScene" uid="uid://ox6ndekg6kob" path="res://assets/kenney_city-kit-industrial_2.0/Models/GLB format/building-e.glb" id="5_cpxhu"]
+
+[sub_resource type="Resource" id="Resource_7avkn"]
+script = ExtResource("2_iq4v3")
+direction = Vector2i(1, 0)
+metadata/_custom_type_script = "uid://nbiwbt26r8s4"
+
+[sub_resource type="Resource" id="Resource_g1ra8"]
+script = ExtResource("3_skiku")
+scene_grid = Array[Vector2i]([Vector2i(0, 0)])
+scene_connections = Array[ExtResource("2_iq4v3")]([SubResource("Resource_7avkn")])
+metadata/_custom_type_script = "uid://dtwy7g5xnvwct"
+
+[node name="MasterTile" unique_id=771782207 instance=ExtResource("1_l7naq")]
+data = SubResource("Resource_g1ra8")
+
+[node name="tile-low2" parent="." index="0" unique_id=1347869918 instance=ExtResource("4_f6ynb")]
+
+[node name="building-e2" parent="." index="1" unique_id=178707979 instance=ExtResource("5_cpxhu")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.009456903, 0, -0.04585445)
