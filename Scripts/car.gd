@@ -12,6 +12,9 @@ const COLLISION_DAMAGE_SCALE := 0.1
 const COLLISION_COOLDOWN := 0.75
 
 @onready var visual_root: Node3D = $VisualRoot
+@onready var GunMarker: Marker3D = $gunMarker
+
+var Gun = preload("res://Scenes/gun.tscn")
 
 var acceleration := 12.0
 var braking := 30.0
@@ -47,6 +50,7 @@ func configure(owned_car: OwnedCar) -> void:
 		owned_car.get_color()
 	)
 	durability_changed.emit(durability, max_durability)
+	load_gun()
 
 func _load_car_model(
 	scene_path: String,
@@ -145,6 +149,7 @@ func _physics_process(delta: float) -> void:
 	for collision_index in range(get_slide_collision_count()):
 		var collision := get_slide_collision(collision_index)
 		_apply_collision_damage(collision.get_normal(), impact_velocity)
+		
 
 func _apply_lateral_grip(delta: float) -> void:
 	lateral_speed *= exp(-LATERAL_GRIP_RATE * grip * delta)
@@ -166,3 +171,8 @@ func _apply_collision_damage(collision_normal: Vector3, impact_velocity: Vector3
 	durability_changed.emit(durability, max_durability)
 	if durability == 0.0:
 		set_race_active(false)
+
+func load_gun() -> void:
+	var g = Gun.instantiate()
+	owner.add_child(g)
+	print("gun spawned")

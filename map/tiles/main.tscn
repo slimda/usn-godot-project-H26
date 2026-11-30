@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bhe0aigsdg8nr"]
+
+[ext_resource type="PackedScene" uid="uid://c2etr86cirij5" path="res://assets/kenney_city-kit-commercial_2.1/Models/GLB format/building-g.glb" id="1_x2ibj"]
+[ext_resource type="PackedScene" uid="uid://cujmjvna680kb" path="res://assets/kenney_city-kit-commercial_2.1/Models/GLB format/building-j.glb" id="2_fyp6g"]
+
+[node name="Main" type="Node3D" unique_id=167465785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.4808283)
+metadata/grid_x = PackedByteArray(1, 1)
+metadata/grid_z = PackedByteArray(1, 1)
+
+[node name="building-g2" parent="." unique_id=662435579 instance=ExtResource("1_x2ibj")]
+
+[node name="building-j2" parent="." unique_id=762073920 instance=ExtResource("2_fyp6g")]

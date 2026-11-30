@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dyr3mx6jnbe08"]
 
 [ext_resource type="Script" uid="uid://85vdemmgkhd8" path="res://Scripts/car.gd" id="1_go66d"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_8ccsd"]
 size = Vector3(2.403267, 2.013626, 5.182976)
 
@@ -14,3 +15,6 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.067401886, 1.0125809, 0.04011154)
 shape = SubResource("BoxShape3D_8ccsd")
 debug_color = Color(1, 0, 0, 1)
+
+[node name="gunMarker" type="Marker3D" parent="." unique_id=2146931982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1877747, 1.0558835, 0.118712366)
