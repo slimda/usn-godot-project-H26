@@ -11,7 +11,7 @@ func _self_destruction() -> void:
 	get_tree().create_timer(2).timeout.connect(queue_free)
 
 func _physics_process(delta: float) -> void:
-	position += direction * speed * delta
+	global_position += direction * speed * delta
 	
 func _on_area_entered(area: Area3D) -> void:
 	queue_free()
