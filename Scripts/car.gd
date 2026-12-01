@@ -174,5 +174,5 @@ func _apply_collision_damage(collision_normal: Vector3, impact_velocity: Vector3
 
 func load_gun() -> void:
 	var g = Gun.instantiate()
-	owner.add_child(g)
+	GunMarker.add_child(g)
 	print("gun spawned")
