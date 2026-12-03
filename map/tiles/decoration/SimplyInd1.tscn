@@ -21,6 +21,7 @@ metadata/_custom_type_script = "uid://dtwy7g5xnvwct"
 data = SubResource("Resource_g1ra8")
 
 [node name="tile-low2" parent="." index="0" unique_id=1347869918 instance=ExtResource("4_f6ynb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
 
 [node name="building-e2" parent="." index="1" unique_id=178707979 instance=ExtResource("5_cpxhu")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.009456903, 0, -0.04585445)

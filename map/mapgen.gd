@@ -2,18 +2,22 @@ extends Node3D
 
 const SPAWN_FOLDER := "res://map/tiles/roads"
 const START_SCENE := preload("res://map/tiles/StartTile.tscn")
+const DECORATIONS := "res://map/tiles/decoration"
 const LoopPathfinder = preload("res://map/loop_pathfinder.gd")
 
 var spawnable_scenes: Array[PackedScene] = []
+var spawnable_decoration_scenes: Array[PackedScene] = []
+
 var grid: Array[Vector2i] = []
 var open_connectors: Array[connector] = []
 var placed_tiles: Array[MapTile] = []
-var _occupied: Dictionary = {}
+var _occupied: Dictionary[Vector2i,bool] = {}
 var _pathfinder := LoopPathfinder.new()
 var _return_route: Array = []
 
 ## Tiles to place randomly, including the start. Closing tiles are added afterward.
 @export_range(0, 1000) var gen_amount: int = 7
+@export_range(0, 16) var decoration_margin: int = 1
 
 func _ready() -> void:
 	if gen_amount <= 0:
@@ -106,6 +110,66 @@ func _close_loop() -> void:
 	if _pathfinder.connects(open_connectors[1], open_connectors[0]):
 		open_connectors.clear()
 	_return_route.clear()
+	_decorate()
+
+func _decorate() -> void:
+	spawnable_decoration_scenes.clear()
+	_load_scenes_recursive_DECORATION(DECORATIONS)
+	if spawnable_decoration_scenes.is_empty() or _occupied.is_empty():
+		return
+	var road_cells: Array[Vector2i] = []
+	road_cells.assign(_occupied.keys())
+	var low := road_cells[0]
+	var high := low
+	for cell in road_cells:
+		low = low.min(cell)
+		high = high.max(cell)
+	var road_size := high - low + Vector2i.ONE
+	var margin := Vector2i(decoration_margin, decoration_margin)
+	var bounds := Rect2i(low - margin, road_size + margin * 2)
+	var anchors: Array[Vector2i] = []
+	for x in range(bounds.position.x, bounds.end.x):
+		for y in range(bounds.position.y, bounds.end.y):
+			var cell := Vector2i(x, y)
+			if not _occupied.has(cell):
+				anchors.append(cell)
+	anchors.shuffle()
+	var decorated: Dictionary[Vector2i, bool] = {}
+	for anchor in anchors:
+		if decorated.has(anchor):
+			continue
+		var scenes := spawnable_decoration_scenes.duplicate()
+		scenes.shuffle()
+		for scene in scenes:
+			var instance := (scene as PackedScene).instantiate()
+			var tile := instance as MapTile
+			if tile == null or tile.data == null or tile.data.scene_grid.is_empty():
+				instance.free()
+				continue
+			var turns := [0, 1, 2, 3]
+			turns.shuffle()
+			var placed := false
+			for turn in turns:
+				while tile.quarter_turns != turn:
+					tile.rotate_clockwise()
+				var cells := tile.get_grid_positions()
+				var available := true
+				for cell in cells:
+					var world_cell := anchor + cell
+					if not bounds.has_point(world_cell) or _occupied.has(world_cell) or decorated.has(world_cell):
+						available = false
+						break
+				if not available:
+					continue
+				for cell in cells:
+					decorated[anchor + cell] = true
+				tile.position = Vector3(anchor.x, 0, anchor.y)
+				add_child(tile)
+				placed = true
+				break
+			if placed:
+				break
+			tile.free()
 
 func _commit(step: Dictionary) -> MapTile:
 	var tile := (step.variant.scene as PackedScene).instantiate() as MapTile
@@ -136,3 +200,19 @@ func _load_scenes_recursive(folder: String) -> void:
 		var scene := ResourceLoader.load(path, "PackedScene") as PackedScene
 		if scene:
 			spawnable_scenes.append(scene)
+
+func _load_scenes_recursive_DECORATION(folder: String) -> void:
+	for file_name in ResourceLoader.list_directory(folder):
+		var path := folder.path_join(file_name)
+		if file_name.ends_with("/"): # go into subfolders.
+			_load_scenes_recursive_DECORATION(path)
+			continue
+		if file_name.get_extension().to_lower() not in ["tscn", "scn"]: # is a scene.
+			continue
+		#if path == SPAWN_FOLDER.path_join("Master_Tile.tscn"): # avoid the empty base scene.
+			#continue
+		#if path == SPAWN_FOLDER.path_join("StartTile.tscn"): # avoid reusing the start tile.
+			#continue
+		var scene := ResourceLoader.load(path, "PackedScene") as PackedScene
+		if scene:
+			spawnable_decoration_scenes.append(scene)

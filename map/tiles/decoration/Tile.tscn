@@ -20,3 +20,4 @@ metadata/_custom_type_script = "uid://dtwy7g5xnvwct"
 data = SubResource("Resource_g1ra8")
 
 [node name="tile-low2" parent="." index="0" unique_id=1347869918 instance=ExtResource("4_rpg62")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
