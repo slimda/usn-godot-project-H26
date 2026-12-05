@@ -22,4 +22,4 @@ func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 
 func _ready():
-	$CanvasLayer/Control/VBoxContainer/Continuebutton.disabled = true
+	$CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer/Continuebutton.disabled = true

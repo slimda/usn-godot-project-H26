@@ -2,6 +2,69 @@
 
 [ext_resource type="Script" uid="uid://3rkpt1s36dd2" path="res://Scripts/garage.gd" id="1_0nu3q"]
 
+[sub_resource type="StyleBoxFlat" id="PanelFrame"]
+bg_color = Color(0.075, 0.105, 0.145, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.32, 0.4, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.12, 0.19, 0.24, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.42, 0.48, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.17, 0.3, 0.34, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.78, 0.72, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.08, 0.4, 0.38, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="HeaderFrame"]
+bg_color = Color(0.06, 0.085, 0.12, 0.98)
+border_width_bottom = 1
+border_color = Color(0.2, 0.32, 0.4, 1)
+content_margin_left = 30.0
+content_margin_top = 14.0
+content_margin_right = 30.0
+content_margin_bottom = 14.0
+
+[sub_resource type="Environment" id="PreviewEnvironment"]
+background_mode = 1
+background_color = Color(0.045, 0.065, 0.09, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.65, 0.74, 0.82, 1)
+ambient_light_energy = 0.8
+
 [node name="Garage" type="Node" unique_id=310261337]
 script = ExtResource("1_0nu3q")
 
@@ -9,132 +72,331 @@ script = ExtResource("1_0nu3q")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=765533708]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.055, 0.085, 1)
+
+[node name="HeaderPanel" type="PanelContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("HeaderFrame")
+
+[node name="HeaderRow" type="HBoxContainer" parent="CanvasLayer/Control/HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderTitle" type="Label" parent="CanvasLayer/Control/HeaderPanel/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 30
+text = "GARAGE"
+vertical_alignment = 1
 
 [node name="MoneyLabel" type="Label" parent="CanvasLayer/Control" unique_id=1199572429]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 22.0
+offset_right = -34.0
+offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.95, 0.76, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=275725591]
-layout_mode = 0
-offset_left = 58.0
-offset_top = 43.0
-offset_right = 600.0
-offset_bottom = 476.0
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.035
+anchor_top = 0.15
+anchor_right = 0.965
+anchor_bottom = 0.86
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
 
-[node name="StatsPanel" type="Panel" parent="CanvasLayer/Control/HBoxContainer" unique_id=1184283877]
+[node name="StatsPanel" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer" unique_id=1184283877]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelFrame")
+
+[node name="StatsContent" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/StatsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatsTitle" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.78, 0.74, 1)
+theme_override_font_sizes/font_size = 20
+text = "CURRENT VEHICLE"
+
+[node name="CurrentStats" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent" unique_id=242551283]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CarNameLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentStats" unique_id=1259227539]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.97, 0.96, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="SpeedLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentStats" unique_id=975112658]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+
+[node name="AccelerationLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentStats" unique_id=2125725781]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+
+[node name="HandlingLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentStats" unique_id=2027567085]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+
+[node name="ArmorLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentStats" unique_id=1692604745]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+
+[node name="UpgradeDivider" type="HSeparator" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent"]
 layout_mode = 2
 
-[node name="CurrentUpgrades" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/StatsPanel" unique_id=2074784291]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 43.0
-offset_right = 120.0
-offset_bottom = 174.0
-
-[node name="EngineLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentUpgrades" unique_id=713832944]
+[node name="UpgradeTitle" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.78, 0.74, 1)
+theme_override_font_sizes/font_size = 18
+text = "INSTALLED UPGRADES"
+
+[node name="CurrentUpgrades" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent" unique_id=2074784291]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="EngineLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentUpgrades" unique_id=713832944]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Engine: 1"
 
-[node name="TireLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentUpgrades" unique_id=1013612265]
+[node name="TireLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentUpgrades" unique_id=1013612265]
 layout_mode = 2
-text = "Tire: 1"
+theme_override_font_sizes/font_size = 16
+text = "Tires: 1"
 
-[node name="ArmorLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentUpgrades" unique_id=810423054]
+[node name="ArmorLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/StatsContent/CurrentUpgrades" unique_id=810423054]
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Armor: 1"
 
-[node name="CurrentStats" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/StatsPanel" unique_id=242551283]
-layout_mode = 0
-offset_left = -7.0
-offset_top = 148.0
-offset_right = 121.0
-offset_bottom = 345.0
-
-[node name="CarNameLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentStats" unique_id=1259227539]
+[node name="CarPanel" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer" unique_id=820945742]
+custom_minimum_size = Vector2(430, 0)
+size_flags_horizontal = 3
 layout_mode = 2
+theme_override_styles/panel = SubResource("PanelFrame")
 
-[node name="SpeedLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentStats" unique_id=975112658]
+[node name="CarContent" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/CarPanel"]
 layout_mode = 2
+theme_override_constants/separation = 10
 
-[node name="AccelerationLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentStats" unique_id=2125725781]
+[node name="CarPanelTitle" type="Label" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.78, 0.74, 1)
+theme_override_font_sizes/font_size = 18
+text = "VEHICLE PREVIEW - DRAG TO ROTATE"
+horizontal_alignment = 1
 
-[node name="HandlingLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentStats" unique_id=2027567085]
+[node name="PreviewContainer" type="SubViewportContainer" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent"]
+custom_minimum_size = Vector2(0, 270)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
 
-[node name="ArmorLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentStats" unique_id=1692604745]
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/PreviewContainer"]
+size = Vector2i(700, 420)
+own_world_3d = true
+render_target_update_mode = 4
+
+[node name="PreviewWorld" type="Node3D" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/PreviewContainer/SubViewport"]
+
+[node name="PreviewCamera" type="Camera3D" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/PreviewContainer/SubViewport/PreviewWorld"]
+transform = Transform3D(0.81915206, 0, 0.57357645, -0.1961747, 0.9396926, 0.2801665, -0.53898555, -0.34202015, 0.76975113, 4, 4, 7)
+current = true
+fov = 40.0
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/PreviewContainer/SubViewport/PreviewWorld"]
+rotation_degrees = Vector3(-45, -35, 0)
+light_energy = 2.0
+
+[node name="PreviewEnvironment" type="WorldEnvironment" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/PreviewContainer/SubViewport/PreviewWorld"]
+environment = SubResource("PreviewEnvironment")
+
+[node name="ColorPickerRow" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
 
-[node name="UpgradePanel" type="Panel" parent="CanvasLayer/Control/HBoxContainer" unique_id=1852644973]
+[node name="ColorPreviousButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/ColorPickerRow"]
+custom_minimum_size = Vector2(48, 42)
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+text = "<"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel" unique_id=133576353]
-layout_mode = 0
-offset_left = 374.0
-offset_top = 7.0
-offset_right = 524.0
-offset_bottom = 143.0
-
-[node name="EngineBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel/VBoxContainer" unique_id=1534187769]
+[node name="ColorSwatch" type="ColorRect" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/ColorPickerRow"]
+custom_minimum_size = Vector2(42, 28)
 layout_mode = 2
+color = Color(0.898, 0.224, 0.208, 1)
+
+[node name="ColorLabel" type="Label" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/ColorPickerRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Paint 1 / 6"
+horizontal_alignment = 1
+
+[node name="ColorNextButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/ColorPickerRow"]
+custom_minimum_size = Vector2(48, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+text = ">"
+
+[node name="CarBuyContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent" unique_id=1751266398]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="CarPreviousButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/CarBuyContainer" unique_id=1925222842]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+text = "<"
+
+[node name="CarBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/CarBuyContainer" unique_id=1509208420]
+custom_minimum_size = Vector2(250, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+text = "Buy Car"
+
+[node name="CarNextButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/CarBuyContainer" unique_id=1914837789]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+text = ">"
+
+[node name="UpgradePanel" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer" unique_id=1852644973]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelFrame")
+
+[node name="UpgradeContent" type="VBoxContainer" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="UpgradeTitle" type="Label" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel/UpgradeContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.78, 0.74, 1)
+theme_override_font_sizes/font_size = 20
+text = "WORKSHOP"
+
+[node name="EngineBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel/UpgradeContent" unique_id=1534187769]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
 text = "Upgrade Engine"
 
-[node name="TireBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel/VBoxContainer" unique_id=1965874143]
+[node name="TireBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel/UpgradeContent" unique_id=1965874143]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
 text = "Upgrade Tires"
 
-[node name="ArmorBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel/VBoxContainer" unique_id=1265870366]
+[node name="ArmorBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/UpgradePanel/UpgradeContent" unique_id=1265870366]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
 text = "Upgrade Armor"
 
-[node name="CarPanel" type="Panel" parent="CanvasLayer/Control/HBoxContainer" unique_id=820945742]
+[node name="Footer" type="HBoxContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -64.0
+offset_right = -32.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="StartRaceButton" type="Button" parent="CanvasLayer/Control/Footer" unique_id=729066023]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+text = "Start Race"
 
-[node name="CarBuyContainer" type="HBoxContainer" parent="CanvasLayer/Control/HBoxContainer/CarPanel" unique_id=1751266398]
-layout_mode = 0
-offset_left = 111.0
-offset_top = 12.0
-offset_right = 309.0
-offset_bottom = 67.0
-alignment = 1
-
-[node name="CarPreviousButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarBuyContainer" unique_id=1925222842]
+[node name="QuitToMenuButton" type="Button" parent="CanvasLayer/Control/Footer" unique_id=511438043]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-text = "<-"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
+text = "Main Menu"
 
-[node name="CarBuyButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarBuyContainer" unique_id=1509208420]
-layout_mode = 2
-text = "CarName"
-
-[node name="CarNextButton" type="Button" parent="CanvasLayer/Control/HBoxContainer/CarPanel/CarBuyContainer" unique_id=1914837789]
-layout_mode = 2
-text = "->"
-
-[node name="StartRaceButton" type="Button" parent="CanvasLayer/Control" unique_id=729066023]
-layout_mode = 0
-offset_left = 205.0
-offset_top = 365.0
-offset_right = 291.0
-offset_bottom = 396.0
-text = "Next Race"
-
-[node name="QuitToMenuButton" type="Button" parent="CanvasLayer/Control" unique_id=511438043]
-layout_mode = 0
-offset_left = 336.0
-offset_top = 367.0
-offset_right = 422.0
-offset_bottom = 398.0
-text = "Quit Game"
-
-[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel/VBoxContainer/EngineBuyButton" to="." method="_on_engine_buy_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel/VBoxContainer/TireBuyButton" to="." method="_on_tire_buy_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel/VBoxContainer/ArmorBuyButton" to="." method="_on_armor_buy_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarBuyContainer/CarPreviousButton" to="." method="_on_car_previous_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarBuyContainer/CarBuyButton" to="." method="_on_car_buy_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarBuyContainer/CarNextButton" to="." method="_on_car_next_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/StartRaceButton" to="." method="_on_start_race_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/QuitToMenuButton" to="." method="_on_quit_to_menu_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel/UpgradeContent/EngineBuyButton" to="." method="_on_engine_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel/UpgradeContent/TireBuyButton" to="." method="_on_tire_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/UpgradePanel/UpgradeContent/ArmorBuyButton" to="." method="_on_armor_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/ColorPickerRow/ColorPreviousButton" to="." method="_on_color_previous_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/ColorPickerRow/ColorNextButton" to="." method="_on_color_next_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/CarBuyContainer/CarPreviousButton" to="." method="_on_car_previous_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/CarBuyContainer/CarBuyButton" to="." method="_on_car_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/HBoxContainer/CarPanel/CarContent/CarBuyContainer/CarNextButton" to="." method="_on_car_next_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Footer/StartRaceButton" to="." method="_on_start_race_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Footer/QuitToMenuButton" to="." method="_on_quit_to_menu_button_pressed"]

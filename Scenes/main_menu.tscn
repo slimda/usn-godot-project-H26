@@ -2,6 +2,53 @@
 
 [ext_resource type="Script" uid="uid://dcibgfj60y6qg" path="res://Scripts/main_menu.gd" id="1_28flt"]
 
+[sub_resource type="StyleBoxFlat" id="MenuPanel"]
+bg_color = Color(0.075, 0.105, 0.145, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.34, 0.43, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 42.0
+content_margin_top = 36.0
+content_margin_right = 42.0
+content_margin_bottom = 36.0
+
+[sub_resource type="StyleBoxFlat" id="ButtonNormal"]
+bg_color = Color(0.12, 0.19, 0.24, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.42, 0.48, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="ButtonHover"]
+bg_color = Color(0.17, 0.3, 0.34, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.78, 0.72, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="ButtonPressed"]
+bg_color = Color(0.08, 0.4, 0.38, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="MainMenu" type="Node" unique_id=24948259]
 script = ExtResource("1_28flt")
 
@@ -9,37 +56,97 @@ script = ExtResource("1_28flt")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=849590661]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1965259432]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Background" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.055, 0.085, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=366262675]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="NewGameButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=771591379]
+[node name="MenuPanel" type="PanelContainer" parent="CanvasLayer/Control/CenterContainer"]
+custom_minimum_size = Vector2(430, 0)
 layout_mode = 2
+theme_override_styles/panel = SubResource("MenuPanel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/CenterContainer/MenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 42
+text = "CYBORG RALLY"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.78, 0.74, 1)
+theme_override_font_sizes/font_size = 16
+text = "EVOLUTION"
+horizontal_alignment = 1
+
+[node name="MenuSpacer" type="Control" parent="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="NewGameButton" type="Button" parent="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer" unique_id=771591379]
+custom_minimum_size = Vector2(300, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 0.97, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
 text = "New Game"
 
-[node name="Continuebutton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=809443123]
+[node name="Continuebutton" type="Button" parent="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer" unique_id=809443123]
+custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 0.97, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
 text = "Continue"
 
-[node name="SettingsButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=1674316972]
+[node name="SettingsButton" type="Button" parent="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer" unique_id=1674316972]
+custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 0.97, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
 text = "Settings"
 
-[node name="QuitButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=1005251082]
+[node name="QuitButton" type="Button" parent="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer" unique_id=1005251082]
+custom_minimum_size = Vector2(300, 58)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 0.97, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("ButtonNormal")
+theme_override_styles/hover = SubResource("ButtonHover")
+theme_override_styles/pressed = SubResource("ButtonPressed")
 text = "Quit"
 
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/Continuebutton" to="." method="_on_continuebutton_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/CenterContainer/MenuPanel/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
