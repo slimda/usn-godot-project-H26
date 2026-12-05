@@ -53,7 +53,7 @@ script = ExtResource("1_aunb7")
 [node name="World" type="Node3D" parent="." unique_id=1441343402]
 
 [node name="GeneratedTrack" parent="World" instance=ExtResource("3_generated_track")]
-scale = Vector3(12, 1, 12)
+scale = Vector3(12, 12, 12)
 
 [node name="Car" parent="World" unique_id=1476997022 instance=ExtResource("2_fqxj3")]
 scale = Vector3(0.5, 0.5, 0.5)
