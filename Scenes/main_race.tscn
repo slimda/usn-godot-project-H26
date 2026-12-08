@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://u85lugf56m0i"]
+
+[ext_resource type="Script" uid="uid://b00dnf0hxe7lv" path="res://Scripts/race.gd" id="1_cwn7p"]
+[ext_resource type="Script" uid="uid://dsswpq5pwmb" path="res://map/mapgen.gd" id="2_dlu22"]
+[ext_resource type="PackedScene" uid="uid://bf5mduga5ykf1" path="res://Scenes/canvas_layer.tscn" id="3_dlu22"]
+[ext_resource type="PackedScene" uid="uid://dyr3mx6jnbe08" path="res://Scenes/car.tscn" id="4_gf0jg"]
+
+[node name="MainRace" type="Node3D" unique_id=1398575979]
+script = ExtResource("1_cwn7p")
+
+[node name="MapGen" type="Node3D" parent="." unique_id=1718511838]
+script = ExtResource("2_dlu22")
+
+[node name="CanvasLayer" parent="." unique_id=328413095 instance=ExtResource("3_dlu22")]
+
+[node name="Car" parent="." unique_id=1476997022 instance=ExtResource("4_gf0jg")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.080651164, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Car" unique_id=2134380358]
+transform = Transform3D(10, 0, 0, 0, 8.694153, 4.9408197, 0, -4.9408197, 8.694153, 0, 3.8627036, 4.9074697)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1240920497]
+transform = Transform3D(0.95056903, 0, -0.31051335, 0.26682752, 0.51145345, 0.8168344, 0.15881312, -0.859311, 0.48617184, 0, 0, 3.1559446)
+light_indirect_energy = 2.0
+light_angular_distance = 2.26
+light_specular = 1.492
+light_bake_mode = 0

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CyborgRallyEvolution"
-run/main_scene="uid://cufp5gg5hi0mm"
+run/main_scene="uid://cebkihuwpub7s"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 

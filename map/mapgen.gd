@@ -1,5 +1,7 @@
 extends Node3D
 
+signal checkpoint_reached(body: Node3D)
+
 const SPAWN_FOLDER := "res://map/tiles/roads"
 const START_SCENE := preload("res://map/tiles/StartTile.tscn")
 const DECORATIONS := "res://map/tiles/decoration"
@@ -14,6 +16,8 @@ var placed_tiles: Array[MapTile] = []
 var _occupied: Dictionary[Vector2i,bool] = {}
 var _pathfinder := LoopPathfinder.new()
 var _return_route: Array = []
+
+var start_tile: MapTile
 
 ## Tiles to place randomly, including the start. Closing tiles are added afterward.
 @export_range(0, 1000) var gen_amount: int = 7
@@ -63,7 +67,7 @@ func _place_start() -> bool:
 		var route := _pathfinder.find_route(tip, first, occupied)
 		if not route.found:
 			continue
-		_commit({"variant": variant, "location": Vector2i.ZERO, "cells": variant.cells, "tip": tip})
+		start_tile = _commit({"variant": variant, "location": Vector2i.ZERO, "cells": variant.cells, "tip": tip})
 		open_connectors.assign([first, tip])
 		_return_route = route.steps
 		return true
@@ -104,13 +108,35 @@ func _spawn_random_scene() -> Node:
 
 func _close_loop() -> void:
 	# Use the return path saved after placing the last tile.
+	var first_closing_tile := true
 	for step: Dictionary in _return_route:
 		_commit(step)
+		if first_closing_tile:
+			_add_checkpoint(step.cells)
+			first_closing_tile = false
 		open_connectors[1] = step.tip
 	if _pathfinder.connects(open_connectors[1], open_connectors[0]):
 		open_connectors.clear()
 	_return_route.clear()
 	_decorate()
+
+func _add_checkpoint(cells: Array) -> void:
+	var area := Area3D.new()
+	area.name = "Checkpoint"
+	area.collision_layer = 0
+	area.collision_mask = 1
+	for cell: Vector2i in cells:
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(1.0, 1.0, 1.0)
+		shape.shape = box
+		shape.position = Vector3(cell.x, 0.5, cell.y)
+		area.add_child(shape)
+	add_child(area)
+	area.body_entered.connect(_on_checkpoint_body_entered)
+
+func _on_checkpoint_body_entered(body: Node3D) -> void:
+	checkpoint_reached.emit(body)
 
 func _decorate() -> void:
 	spawnable_decoration_scenes.clear()

@@ -33,5 +33,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 [node name="road-curve-barrier2" parent="." index="1" unique_id=488435292 instance=ExtResource("5_m6obt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="road-curve-barrier2" index="1" unique_id=1441543647]
+
 [node name="tile-low2" parent="." index="2" unique_id=1347869918 instance=ExtResource("6_sl2ee")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0.5, -0.015, 0.5)

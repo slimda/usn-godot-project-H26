@@ -2,35 +2,33 @@
 
 [ext_resource type="Script" uid="uid://b00dnf0hxe7lv" path="res://Scripts/race.gd" id="1_aunb7"]
 [ext_resource type="PackedScene" uid="uid://dyr3mx6jnbe08" path="res://Scenes/car.tscn" id="2_fqxj3"]
+[ext_resource type="PackedScene" uid="uid://bf5mduga5ykf1" path="res://Scenes/canvas_layer.tscn" id="3_gulhy"]
+
+[sub_resource type="StandardMaterial3D" id="Material_Ground"]
+albedo_color = Color(0.16, 0.3, 0.16, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fqxj3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5s3do"]
 size = Vector3(200, 0.4, 200)
 
-[sub_resource type="StandardMaterial3D" id="Material_Ground"]
-albedo_color = Color(0.16, 0.3, 0.16, 1)
-
 [sub_resource type="StandardMaterial3D" id="Material_Road"]
 albedo_color = Color(0.16, 0.17, 0.19, 1)
-
-[sub_resource type="StandardMaterial3D" id="Material_Stripe"]
-albedo_color = Color(0.94, 0.91, 0.72, 1)
-
-[sub_resource type="StandardMaterial3D" id="Material_Gate"]
-albedo_color = Color(0.86, 0.12, 0.08, 1)
-
-[sub_resource type="StandardMaterial3D" id="Material_CheckerWhite"]
-albedo_color = Color(1, 1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="Material_CheckerBlack"]
-albedo_color = Color(0.04, 0.04, 0.04, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_Road"]
 size = Vector3(14, 0.08, 140)
 
+[sub_resource type="StandardMaterial3D" id="Material_Stripe"]
+albedo_color = Color(0.94, 0.91, 0.72, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_RoadStripe"]
 size = Vector3(0.16, 0.025, 140)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Goal"]
+size = Vector3(14, 5, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="Material_Gate"]
+albedo_color = Color(0.86, 0.12, 0.08, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_GatePillar"]
 size = Vector3(0.6, 4, 0.6)
@@ -38,11 +36,13 @@ size = Vector3(0.6, 4, 0.6)
 [sub_resource type="BoxMesh" id="BoxMesh_GateBeam"]
 size = Vector3(14, 0.7, 0.7)
 
+[sub_resource type="StandardMaterial3D" id="Material_CheckerWhite"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_Checker"]
 size = Vector3(1, 0.72, 0.72)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_Goal"]
-size = Vector3(14, 5, 1.5)
+[sub_resource type="StandardMaterial3D" id="Material_CheckerBlack"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
 
 [node name="Race" type="Node" unique_id=1493428935]
 script = ExtResource("1_aunb7")
@@ -59,144 +59,113 @@ current = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="World/Ground" unique_id=497163418]
 transform = Transform3D(100, 0, 0, 0, 0.2, 0, 0, 0, 100, 0, 0, 0)
-mesh = SubResource("PlaneMesh_fqxj3")
 material_override = SubResource("Material_Ground")
+mesh = SubResource("PlaneMesh_fqxj3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground" unique_id=1530531232]
-position = Vector3(0, -0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_5s3do")
 
-[node name="Road" type="MeshInstance3D" parent="World"]
-position = Vector3(0, 0.055, -40)
-mesh = SubResource("BoxMesh_Road")
+[node name="Road" type="MeshInstance3D" parent="World" unique_id=1549421585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, -40)
 material_override = SubResource("Material_Road")
+mesh = SubResource("BoxMesh_Road")
 
-[node name="LeftRoadStripe" type="MeshInstance3D" parent="World/Road"]
-position = Vector3(-0.45, 0.055, 0)
-mesh = SubResource("BoxMesh_RoadStripe")
+[node name="LeftRoadStripe" type="MeshInstance3D" parent="World/Road" unique_id=1694900441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.055, 0)
 material_override = SubResource("Material_Stripe")
-
-[node name="RightRoadStripe" type="MeshInstance3D" parent="World/Road"]
-position = Vector3(0.45, 0.055, 0)
 mesh = SubResource("BoxMesh_RoadStripe")
-material_override = SubResource("Material_Stripe")
 
-[node name="Goal" type="Area3D" parent="World"]
-position = Vector3(0, 2, -75)
+[node name="RightRoadStripe" type="MeshInstance3D" parent="World/Road" unique_id=1546950366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.055, 0)
+material_override = SubResource("Material_Stripe")
+mesh = SubResource("BoxMesh_RoadStripe")
+
+[node name="Goal" type="Area3D" parent="World" unique_id=1979677042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -75)
 collision_layer = 0
-collision_mask = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Goal"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Goal" unique_id=1373887809]
 shape = SubResource("BoxShape3D_Goal")
 
-[node name="LeftPillar" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(-6.7, 0, 0)
-mesh = SubResource("BoxMesh_GatePillar")
+[node name="LeftPillar" type="MeshInstance3D" parent="World/Goal" unique_id=893912957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0, 0)
 material_override = SubResource("Material_Gate")
-
-[node name="RightPillar" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(6.7, 0, 0)
 mesh = SubResource("BoxMesh_GatePillar")
-material_override = SubResource("Material_Gate")
 
-[node name="TopBeam" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(0, 2, 0)
+[node name="RightPillar" type="MeshInstance3D" parent="World/Goal" unique_id=1617037177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, 0)
+material_override = SubResource("Material_Gate")
+mesh = SubResource("BoxMesh_GatePillar")
+
+[node name="TopBeam" type="MeshInstance3D" parent="World/Goal" unique_id=1119308904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+material_override = SubResource("Material_Gate")
 mesh = SubResource("BoxMesh_GateBeam")
-material_override = SubResource("Material_Gate")
 
-[node name="Checker1" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(-5.5, 2, 0.37)
-mesh = SubResource("BoxMesh_Checker")
+[node name="Checker1" type="MeshInstance3D" parent="World/Goal" unique_id=1929152875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2, 0.37)
 material_override = SubResource("Material_CheckerWhite")
-
-[node name="Checker2" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(-4.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker2" type="MeshInstance3D" parent="World/Goal" unique_id=1144048516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2, 0.37)
 material_override = SubResource("Material_CheckerBlack")
-
-[node name="Checker3" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(-3.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker3" type="MeshInstance3D" parent="World/Goal" unique_id=458059754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2, 0.37)
 material_override = SubResource("Material_CheckerWhite")
-
-[node name="Checker4" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(-2.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker4" type="MeshInstance3D" parent="World/Goal" unique_id=1606565742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2, 0.37)
 material_override = SubResource("Material_CheckerBlack")
-
-[node name="Checker5" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(-1.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker5" type="MeshInstance3D" parent="World/Goal" unique_id=658577634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2, 0.37)
 material_override = SubResource("Material_CheckerWhite")
-
-[node name="Checker6" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(-0.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker6" type="MeshInstance3D" parent="World/Goal" unique_id=1156526375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2, 0.37)
 material_override = SubResource("Material_CheckerBlack")
-
-[node name="Checker7" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(0.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker7" type="MeshInstance3D" parent="World/Goal" unique_id=1312893123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, 0.37)
 material_override = SubResource("Material_CheckerWhite")
-
-[node name="Checker8" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(1.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker8" type="MeshInstance3D" parent="World/Goal" unique_id=1442962540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2, 0.37)
 material_override = SubResource("Material_CheckerBlack")
-
-[node name="Checker9" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(2.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker9" type="MeshInstance3D" parent="World/Goal" unique_id=1889312498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, 0.37)
 material_override = SubResource("Material_CheckerWhite")
-
-[node name="Checker10" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(3.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker10" type="MeshInstance3D" parent="World/Goal" unique_id=1311344478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2, 0.37)
 material_override = SubResource("Material_CheckerBlack")
-
-[node name="Checker11" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(4.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker11" type="MeshInstance3D" parent="World/Goal" unique_id=1847997190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2, 0.37)
 material_override = SubResource("Material_CheckerWhite")
-
-[node name="Checker12" type="MeshInstance3D" parent="World/Goal"]
-position = Vector3(5.5, 2, 0.37)
 mesh = SubResource("BoxMesh_Checker")
+
+[node name="Checker12" type="MeshInstance3D" parent="World/Goal" unique_id=2088393614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2, 0.37)
 material_override = SubResource("Material_CheckerBlack")
+mesh = SubResource("BoxMesh_Checker")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=881712158]
 transform = Transform3D(0.7219925, -0.14910488, 0.67564386, -0.41570458, 0.6871247, 0.5958601, -0.55309725, -0.71107477, 0.43411532, 5.383143, 6.9562187, 3.8386142)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1779356256]
+[node name="CanvasLayer" parent="." unique_id=328413095 instance=ExtResource("3_gulhy")]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=941071201]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=54282925]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="RacestatusLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer" unique_id=2059544228]
-layout_mode = 2
-text = "Race not started"
-
-[node name="StartRaceButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=95266715]
-layout_mode = 2
-text = "Start Race!"
-
-[node name="EndRaceButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=1859503378]
-layout_mode = 2
-text = "End Race!"
-
-[node name="ReturnToGarageButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=1990706212]
-layout_mode = 2
-text = "Return to Garage!"
-
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/StartRaceButton" to="." method="_on_start_race_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/EndRaceButton" to="." method="_on_end_race_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/ReturnToGarageButton" to="." method="_on_return_to_garage_button_pressed"]
 [connection signal="body_entered" from="World/Goal" to="." method="_on_goal_body_entered"]
