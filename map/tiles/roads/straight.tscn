@@ -22,6 +22,9 @@ scene_grid = Array[Vector2i]([Vector2i(0, 0)])
 scene_connections = Array[ExtResource("2_g5mq3")]([SubResource("Resource_8ruwc"), SubResource("Resource_t5urh")])
 metadata/_custom_type_script = "uid://dtwy7g5xnvwct"
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_7yj4l"]
+size = Vector3(0.75671387, 2.242981, 18.186064)
+
 [node name="MasterTile" unique_id=771782207 instance=ExtResource("1_8sdgk")]
 data = SubResource("Resource_g1ra8")
 
@@ -29,3 +32,11 @@ data = SubResource("Resource_g1ra8")
 
 [node name="road-straight-barrier2" parent="." index="1" unique_id=1578974899 instance=ExtResource("5_g5mq3")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="road-straight-barrier2" index="1" unique_id=534010430]
+transform = Transform3D(0.055, 0, 0, 0, 0.055, 0, 0, 0, 0.055, 0.47602552, 0.07456984, -6.654428e-05)
+shape = SubResource("BoxShape3D_7yj4l")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="road-straight-barrier2" index="2" unique_id=1188122604]
+transform = Transform3D(0.055, 0, 0, 0, 0.055, 0, 0, 0, 0.055, -0.476, 0.075, 0)
+shape = SubResource("BoxShape3D_7yj4l")
