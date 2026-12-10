@@ -85,7 +85,7 @@ func _on_start_race_button_pressed() -> void:
 	if race_started or race_finished or countdown_active:
 		return
 	countdown_active = true
-	countdown_remaining = 3
+	countdown_remaining = 1
 	start_title.hide()
 	start_description.hide()
 	start_button.hide()
