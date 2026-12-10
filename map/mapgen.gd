@@ -25,6 +25,7 @@ var start_tile: MapTile
 @export_range(0, 16) var decoration_margin: int = 1
 
 func _ready() -> void:
+	gen_amount = GameManager.race_length
 	if gen_amount <= 0:
 		return
 	_load_scenes_recursive(SPAWN_FOLDER)

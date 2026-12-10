@@ -2,23 +2,25 @@
 
 extends Node
 
-const UPGRADE_COST := 2000
-const EASY_RACE := 5000
+const UPGRADE_COST := 10000
+const EASY_RACE := 10000
 const MEDIUM_RACE := 25000
 const HARD_RACE := 150000
 
-var money = 10000
+var money = 9000
 
 var current_car : OwnedCar
 
 var current_race = 1
 var total_score = 0
 
+var race_length = 4
+
 func start_new_game():
 	reset_campaign()
 
 func reset_campaign():
-	money = 10000
+	money = 9000
 	
 	current_car = OwnedCar.new()
 	current_car.definition = CarDatabase.create_vagabond()
@@ -26,8 +28,21 @@ func reset_campaign():
 	current_race = 1
 	total_score = 0
 
-func award_race_prize(amount) -> void:
-	money += amount
+func award_race_prize() -> int:
+	current_race += 1
+	if current_race <= 2:
+		race_length = 4
+		money += EASY_RACE
+		return EASY_RACE
+	elif current_race <= 5:
+		race_length = 7
+		money += MEDIUM_RACE
+		return MEDIUM_RACE
+	elif current_race > 5:
+		race_length = 10+(current_race-3)
+		money += HARD_RACE*(current_race-4)
+		return HARD_RACE*(current_race-4)
+	return 0
 
 func purchase_engine_upgrade() -> bool:
 	var car := current_car

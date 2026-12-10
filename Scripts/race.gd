@@ -24,7 +24,7 @@ var race_finished := false
 var player_checkpoint_reached := false
 var opponent_checkpoint_reached := false
 var countdown_active := false
-var countdown_remaining := 3
+var countdown_remaining := 1
 var opponent_car: RallyCar
 var opponent_driver: RallyAIDriver
 
@@ -79,7 +79,7 @@ func _on_start_race_button_pressed() -> void:
 	if race_started or race_finished or countdown_active:
 		return
 	countdown_active = true
-	countdown_remaining = 3
+	countdown_remaining = 1
 	start_title.hide()
 	start_description.hide()
 	start_button.hide()
@@ -134,8 +134,7 @@ func _finish_race(player_won: bool) -> void:
 	player_car.set_race_active(false)
 	opponent_car.set_race_active(false)
 	if player_won:
-		var prize: int = GameManager.EASY_RACE
-		GameManager.award_race_prize(prize)
+		var prize = GameManager.award_race_prize()
 		status_label.text = "RACE COMPLETE"
 		victory_title.text = "RACE COMPLETE"
 		victory_prize_label.text = "₡%d  /  PRIZE AWARDED" % prize

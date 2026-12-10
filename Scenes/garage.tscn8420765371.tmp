@@ -1,0 +1,316 @@
+[gd_scene format=3 uid="uid://dv5xtxs0ldebq"]
+
+[ext_resource type="Script" uid="uid://3rkpt1s36dd2" path="res://Scripts/garage.gd" id="1_0nu3q"]
+[ext_resource type="Theme" uid="uid://bd00wo2r2g3em" path="res://Scenes/game_ui_theme.tres" id="2_theme"]
+
+[sub_resource type="Environment" id="PreviewEnvironment"]
+background_mode = 1
+background_color = Color(0.025, 0.055, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.7, 0.78, 1)
+ambient_light_energy = 0.85
+
+[sub_resource type="StandardMaterial3D" id="PreviewFloorMaterial"]
+albedo_color = Color(0.045, 0.085, 0.11, 1)
+roughness = 0.92
+
+[sub_resource type="PlaneMesh" id="PreviewFloorMesh"]
+size = Vector2(30, 30)
+
+[node name="Garage" type="Node" unique_id=310261337]
+script = ExtResource("1_0nu3q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1776362444]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=765533708]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/Control" unique_id=334954254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.018, 0.035, 0.055, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=1895215608]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 22.0
+offset_right = -32.0
+offset_bottom = 78.0
+theme_override_constants/separation = 20
+
+[node name="BrandBlock" type="VBoxContainer" parent="CanvasLayer/Control/TopBar" unique_id=1429508216]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="ScreenTitle" type="Label" parent="CanvasLayer/Control/TopBar/BrandBlock" unique_id=1755318355]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "GARAGE"
+
+[node name="ScreenSubtitle" type="Label" parent="CanvasLayer/Control/TopBar/BrandBlock" unique_id=798481756]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "VEHICLE CONFIGURATION  //  FIELD OPERATIONS"
+
+[node name="MoneyLabel" type="Label" parent="CanvasLayer/Control/TopBar" unique_id=1199572429]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "CREDITS   ₡10000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/Control/TopBar" unique_id=916507917]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="MainLayout" type="HBoxContainer" parent="CanvasLayer/Control" unique_id=967824227]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.14
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_right = -32.0
+offset_bottom = -28.0
+theme_override_constants/separation = 16
+
+[node name="StatsPanel" type="PanelContainer" parent="CanvasLayer/Control/MainLayout" unique_id=565859997]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+
+[node name="StatsContent" type="VBoxContainer" parent="CanvasLayer/Control/MainLayout/StatsPanel" unique_id=866333970]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatsEyebrow" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=411346879]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "CURRENT VEHICLE"
+
+[node name="CurrentStats" type="VBoxContainer" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=1710306394]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CarNameLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/CurrentStats" unique_id=480295637]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "VAGABOND"
+
+[node name="SpeedLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/CurrentStats" unique_id=53367633]
+layout_mode = 2
+text = "TOP SPEED"
+
+[node name="AccelerationLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/CurrentStats" unique_id=1095465518]
+layout_mode = 2
+text = "ACCELERATION"
+
+[node name="HandlingLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/CurrentStats" unique_id=182630088]
+layout_mode = 2
+text = "HANDLING"
+
+[node name="ArmorLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/CurrentStats" unique_id=1134604590]
+layout_mode = 2
+text = "ARMOR"
+
+[node name="StatsSeparator" type="HSeparator" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=191783024]
+layout_mode = 2
+
+[node name="UpgradeEyebrow" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=1551189155]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "INSTALLED UPGRADES"
+
+[node name="EngineLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=489382390]
+layout_mode = 2
+text = "ENGINE      0 / 1"
+
+[node name="TireLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=279075021]
+layout_mode = 2
+text = "TIRES       0 / 2"
+
+[node name="ArmorUpgradeLabel" type="Label" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=1949760302]
+layout_mode = 2
+text = "ARMOR       0 / 1"
+
+[node name="UpgradeSpacer" type="Control" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=234372916]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EngineBuyButton" type="Button" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=1534187769]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "UPGRADE ENGINE  /  ₡2000"
+
+[node name="TireBuyButton" type="Button" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=1965874143]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "UPGRADE TIRES  /  ₡2000"
+
+[node name="ArmorBuyButton" type="Button" parent="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent" unique_id=1265870366]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "UPGRADE ARMOR  /  ₡2000"
+
+[node name="PreviewPanel" type="PanelContainer" parent="CanvasLayer/Control/MainLayout" unique_id=1280118821]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PreviewContent" type="VBoxContainer" parent="CanvasLayer/Control/MainLayout/PreviewPanel" unique_id=1545689290]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PreviewHeader" type="HBoxContainer" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent" unique_id=1870888017]
+layout_mode = 2
+
+[node name="PreviewTitle" type="Label" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewHeader" unique_id=1141560030]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "VEHICLE BAY"
+
+[node name="PreviewTag" type="Label" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewHeader" unique_id=2083791716]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "SIDE PROFILE  /  LIVE"
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent" unique_id=1509102223]
+custom_minimum_size = Vector2(420, 350)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer" unique_id=888897625]
+handle_input_locally = false
+size = Vector2i(420, 447)
+render_target_update_mode = 4
+
+[node name="PreviewWorld" type="Node3D" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport" unique_id=1235536643]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport/PreviewWorld" unique_id=1239424235]
+environment = SubResource("PreviewEnvironment")
+
+[node name="PreviewFloor" type="MeshInstance3D" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport/PreviewWorld" unique_id=1443146424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, 0)
+material_override = SubResource("PreviewFloorMaterial")
+mesh = SubResource("PreviewFloorMesh")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport/PreviewWorld" unique_id=746761044]
+transform = Transform3D(0.88294756, 0.2890356, -0.36994866, 0, 0.7880108, 0.6156615, 0.46947157, -0.5435968, 0.6957722, 0, 0, 0)
+light_energy = 1.5
+
+[node name="Camera3D" type="Camera3D" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport/PreviewWorld" unique_id=302645946]
+projection = 1
+current = true
+size = 3.8
+
+[node name="PreviewCarRoot" type="Node3D" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport/PreviewWorld" unique_id=1608037871]
+
+[node name="PreviewFooter" type="Label" parent="CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent" unique_id=140823497]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.64, 0.7, 1)
+theme_override_font_sizes/font_size = 12
+text = "CONFIGURE YOUR BUILD  //  SELECT A VEHICLE TO PURCHASE"
+horizontal_alignment = 1
+
+[node name="ConfigPanel" type="PanelContainer" parent="CanvasLayer/Control/MainLayout" unique_id=144105027]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+
+[node name="ConfigContent" type="VBoxContainer" parent="CanvasLayer/Control/MainLayout/ConfigPanel" unique_id=1312058341]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ConfigEyebrow" type="Label" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=1266420594]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "VEHICLE CONFIGURATION"
+
+[node name="CarSelection" type="HBoxContainer" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=13502833]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CarPreviousButton" type="Button" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection" unique_id=1925222842]
+custom_minimum_size = Vector2(42, 48)
+layout_mode = 2
+text = "<"
+
+[node name="CarBuyButton" type="Button" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection" unique_id=1509208420]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "BUY VEHICLE"
+
+[node name="CarNextButton" type="Button" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection" unique_id=1914837789]
+custom_minimum_size = Vector2(42, 48)
+layout_mode = 2
+text = ">"
+
+[node name="ColorLabel" type="Label" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=2098563849]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 1)
+text = "PAINT FINISH"
+
+[node name="ColorSwatches" type="HBoxContainer" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=643654439]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="ColorHint" type="Label" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=1801450560]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.64, 0.7, 1)
+theme_override_font_sizes/font_size = 12
+text = "Select a finish for your current vehicle."
+
+[node name="ConfigSpacer" type="Control" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=1802899351]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartRaceButton" type="Button" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=729066023]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.43, 0.98, 0.83, 1)
+text = "ENTER THE RACE"
+
+[node name="MainMenuSpacer" type="Control" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=1709605053]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent" unique_id=511438043]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "RETURN TO MAIN MENU"
+
+[connection signal="pressed" from="CanvasLayer/Control/TopBar/MainMenuButton" to="." method="_on_quit_to_menu_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/EngineBuyButton" to="." method="_on_engine_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/TireBuyButton" to="." method="_on_tire_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/ArmorBuyButton" to="." method="_on_armor_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection/CarPreviousButton" to="." method="_on_car_previous_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection/CarBuyButton" to="." method="_on_car_buy_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection/CarNextButton" to="." method="_on_car_next_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/StartRaceButton" to="." method="_on_start_race_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/MainMenuButton" to="." method="_on_quit_to_menu_button_pressed"]
