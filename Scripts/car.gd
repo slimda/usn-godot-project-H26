@@ -33,6 +33,11 @@ var max_durability := 100.0
 var durability := 100.0
 var race_active := false
 var collision_cooldown := 0.0
+var weapon_enabled := true
+var ai_controlled := false
+var ai_throttle := 0.0
+var ai_steering := 0.0
+var ai_braking := false
 
 func _ready() -> void:
 	add_to_group("damageable")
@@ -118,11 +123,23 @@ func set_race_active(active: bool) -> void:
 	race_active = active and durability > 0.0
 	var gun := GunMarker.get_node_or_null("Gun") as GunController
 	if gun != null:
-		gun.set_weapon_active(race_active)
+		gun.set_weapon_active(race_active and weapon_enabled)
 	if not race_active:
 		forward_speed = 0.0
 		lateral_speed = 0.0
 		velocity = Vector3.ZERO
+
+func set_weapon_enabled(enabled: bool) -> void:
+	weapon_enabled = enabled
+	var gun := GunMarker.get_node_or_null("Gun") as GunController
+	if gun != null:
+		gun.set_weapon_active(race_active and weapon_enabled)
+
+func set_ai_controls(throttle: float, steering: float, braking_input: bool) -> void:
+	ai_controlled = true
+	ai_throttle = clampf(throttle, -1.0, 1.0)
+	ai_steering = clampf(steering, -1.0, 1.0)
+	ai_braking = braking_input
 
 func _physics_process(delta: float) -> void:
 	if not race_active:
@@ -130,19 +147,20 @@ func _physics_process(delta: float) -> void:
 		return
 
 	collision_cooldown = maxf(0.0, collision_cooldown - delta)
-	var throttle := Input.get_axis("reverse", "accelerate")
+	var throttle := ai_throttle if ai_controlled else Input.get_axis("reverse", "accelerate")
 
 	if throttle != 0.0:
 		forward_speed += throttle * acceleration * delta
 	else:
 		forward_speed = move_toward(forward_speed, 0.0, coasting_drag * delta)
 
-	if Input.is_action_pressed("brake"):
+	var braking_input := ai_braking if ai_controlled else Input.is_action_pressed("brake")
+	if braking_input:
 		forward_speed = move_toward(forward_speed, 0.0, braking * delta)
 
 	forward_speed = clampf(forward_speed, -max_reverse_speed, max_forward_speed)
 
-	var steering := Input.get_axis("steer_left", "steer_right")
+	var steering := ai_steering if ai_controlled else Input.get_axis("steer_left", "steer_right")
 	var speed_fraction := clampf(absf(forward_speed) / max_forward_speed, 0.0, 1.0)
 
 	if speed_fraction > 0.01:
@@ -220,7 +238,7 @@ func load_gun() -> void:
 	gun.shooter = self
 	gun.weapon_status_changed.connect(_on_weapon_status_changed)
 	GunMarker.add_child(gun)
-	gun.set_weapon_active(race_active)
+	gun.set_weapon_active(race_active and weapon_enabled)
 
 func _on_weapon_status_changed(
 	current_ammo: int,

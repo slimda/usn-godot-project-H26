@@ -11,6 +11,7 @@ var spawnable_scenes: Array[PackedScene] = []
 var spawnable_decoration_scenes: Array[PackedScene] = []
 
 var grid: Array[Vector2i] = []
+var waypoints := PackedVector3Array()
 var open_connectors: Array[connector] = []
 var placed_tiles: Array[MapTile] = []
 var _occupied: Dictionary[Vector2i,bool] = {}
@@ -51,6 +52,7 @@ func _clear_layout() -> void:
 		tile.free()
 	placed_tiles.clear()
 	grid.clear()
+	waypoints.clear()
 	_occupied.clear()
 	open_connectors.clear()
 	_return_route.clear()
@@ -117,6 +119,9 @@ func _close_loop() -> void:
 		open_connectors[1] = step.tip
 	if _pathfinder.connects(open_connectors[1], open_connectors[0]):
 		open_connectors.clear()
+	var last_waypoint_index := waypoints.size() - 1
+	if waypoints.size() > 1 and waypoints[0].is_equal_approx(waypoints[last_waypoint_index]):
+		waypoints.remove_at(waypoints.size() - 1)
 	_return_route.clear()
 	_decorate()
 
@@ -205,10 +210,32 @@ func _commit(step: Dictionary) -> MapTile:
 	tile.position = Vector3(location.x, 0, location.y)
 	add_child(tile)
 	placed_tiles.append(tile)
+	var variant: Dictionary = step.variant
+	var input_position: Vector2i = variant.input_position
+	var output_position: Vector2i = variant.output_position
+	var waypoint_start := to_global(Vector3(
+		location.x + input_position.x,
+		0.0,
+		location.y + input_position.y
+	))
+	var waypoint_end := to_global(Vector3(
+		location.x + output_position.x,
+		0.0,
+		location.y + output_position.y
+	))
+	_append_waypoint(waypoint_start)
+	if not is_equal_approx(waypoint_start.x, waypoint_end.x):
+		if not is_equal_approx(waypoint_start.z, waypoint_end.z):
+			_append_waypoint((waypoint_start + waypoint_end) * 0.5)
+	_append_waypoint(waypoint_end)
 	for cell: Vector2i in step.cells:
 		grid.append(cell)
 		_occupied[cell] = true
 	return tile
+
+func _append_waypoint(point: Vector3) -> void:
+	if waypoints.is_empty() or not waypoints[-1].is_equal_approx(point):
+		waypoints.append(point)
 
 ## dynamically load scenes at runtime. this is for generating a map from tiles.
 func _load_scenes_recursive(folder: String) -> void:
