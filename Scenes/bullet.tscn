@@ -1,17 +1,24 @@
 [gd_scene format=3 uid="uid://dbcs57q8umw58"]
 
 [ext_resource type="Script" uid="uid://b2xblftssxpb8" path="res://Scripts/bullet.gd" id="1_oduel"]
-[ext_resource type="PackedScene" uid="uid://bkkqaplnky8yq" path="res://assets/kenney_blaster-kit_2.1/Models/GLB format/bullet-foam-tip.glb" id="1_xjght"]
+[sub_resource type="SphereMesh" id="SphereMesh_bullet"]
+radius = 0.05
+height = 0.1
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ec04e"]
+[sub_resource type="StandardMaterial3D" id="Material_bullet"]
+albedo_color = Color(1, 0.36, 0.08, 1)
+emission_enabled = true
+emission = Color(1, 0.15, 0.02, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bullet"]
+radius = 0.05
 
 [node name="Bullet" type="Area3D" unique_id=378740067]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 script = ExtResource("1_oduel")
 
-[node name="bullet-foam-tip2" parent="." unique_id=933116718 instance=ExtResource("1_xjght")]
-transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, -0.00045785308, 0, 0.0003862083)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("Material_bullet")
+mesh = SubResource("SphereMesh_bullet")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1401727527]
-transform = Transform3D(0.03, 0, 0, 0, -1.3113416e-09, 0.03, 0, -0.03, -1.3113416e-09, 0, 0, -0.03026811)
-shape = SubResource("CapsuleShape3D_ec04e")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_bullet")

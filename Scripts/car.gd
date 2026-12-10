@@ -2,6 +2,7 @@ class_name RallyCar
 extends CharacterBody3D
 
 signal durability_changed(current: float, maximum: float)
+signal weapon_status_changed(current_ammo: int, magazine_size: int, status: String, progress: float)
 
 const SPEED_SCALE := 0.25
 const ACCELERATION_SCALE := 1.2
@@ -109,6 +110,9 @@ func _apply_body_color(root: Node, material_name: String, color: Color) -> void:
 
 func set_race_active(active: bool) -> void:
 	race_active = active and durability > 0.0
+	var gun := GunMarker.get_node_or_null("Gun") as GunController
+	if gun != null:
+		gun.set_weapon_active(race_active)
 	if not race_active:
 		forward_speed = 0.0
 		lateral_speed = 0.0
@@ -173,6 +177,15 @@ func _apply_collision_damage(collision_normal: Vector3, impact_velocity: Vector3
 		set_race_active(false)
 
 func load_gun() -> void:
-	var g = Gun.instantiate()
-	GunMarker.add_child(g)
-	print("gun spawned")
+	var gun := Gun.instantiate() as GunController
+	gun.weapon_status_changed.connect(_on_weapon_status_changed)
+	GunMarker.add_child(gun)
+	gun.set_weapon_active(race_active)
+
+func _on_weapon_status_changed(
+	current_ammo: int,
+	magazine_size: int,
+	status: String,
+	progress: float
+) -> void:
+	weapon_status_changed.emit(current_ammo, magazine_size, status, progress)

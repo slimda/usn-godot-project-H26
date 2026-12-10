@@ -6,6 +6,8 @@ extends Node
 @onready var start_button = $CanvasLayer/Control/VBoxContainer/StartRaceButton
 @onready var end_button = $CanvasLayer/Control/VBoxContainer/EndRaceButton
 @onready var return_button = $CanvasLayer/Control/VBoxContainer/ReturnToGarageButton
+@onready var weapon_status_label: Label = $CanvasLayer/Control/VBoxContainer/WeaponStatusLabel
+@onready var weapon_progress: ProgressBar = $CanvasLayer/Control/VBoxContainer/WeaponProgress
 @onready var player_car: RallyCar = $Car
 
 @onready var mapgen = $MapGen
@@ -26,6 +28,7 @@ func _ready():
 	start_button.pressed.connect(_on_start_race_button_pressed)
 	end_button.pressed.connect(_on_end_race_button_pressed)
 	return_button.pressed.connect(_on_return_to_garage_button_pressed)
+	player_car.weapon_status_changed.connect(_on_weapon_status_changed)
 	player_car.configure(GameManager.current_car)
 	player_car.durability_changed.connect(_on_durability_changed)
 	status_label.text = "Race not started"
@@ -74,6 +77,15 @@ func _on_return_to_garage_button_pressed() -> void:
 func _on_durability_changed(_current: float, _maximum: float) -> void:
 	if race_started and not race_finished:
 		_update_race_status()
+
+func _on_weapon_status_changed(
+	current_ammo: int,
+	magazine_size: int,
+	status: String,
+	progress: float
+) -> void:
+	weapon_status_label.text = "Weapon: %d/%d | %s" % [current_ammo, magazine_size, status]
+	weapon_progress.value = progress * 100.0
 
 func _update_race_status() -> void:
 	if player_car.durability <= 0.0:

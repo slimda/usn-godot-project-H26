@@ -17,6 +17,16 @@ offset_bottom = 40.0
 layout_mode = 2
 text = "Race not started"
 
+[node name="WeaponStatusLabel" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "Weapon: 6/6 | WAITING"
+
+[node name="WeaponProgress" type="ProgressBar" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(180, 12)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
 [node name="StartRaceButton" type="Button" parent="Control/VBoxContainer" unique_id=810554610]
 layout_mode = 2
 text = "Start Race!"

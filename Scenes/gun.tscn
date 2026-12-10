@@ -1,17 +1,16 @@
 [gd_scene format=3 uid="uid://d35xydkqlf0ja"]
 
 [ext_resource type="Script" uid="uid://cnvf83gfwyvk0" path="res://Scripts/gun.gd" id="1_oqrbh"]
-[ext_resource type="PackedScene" uid="uid://wn7sbciu0ohe" path="res://assets/kenney_blaster-kit_2.1/Models/GLB format/blaster-b.glb" id="2_t6ynv"]
-
 [node name="Gun" type="Node3D" unique_id=853591829]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 script = ExtResource("1_oqrbh")
 
-[node name="blaster-b2" parent="." unique_id=323880673 instance=ExtResource("2_t6ynv")]
-
 [node name="bulletStartMarker" type="Marker3D" parent="." unique_id=1866908270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.45)
 
-[node name="gunCooldown" type="Timer" parent="." unique_id=595271188]
-wait_time = 0.5
+[node name="ShotCooldown" type="Timer" parent="." unique_id=595271188]
+wait_time = 0.35
+one_shot = true
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 2.0
 one_shot = true

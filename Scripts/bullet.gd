@@ -1,8 +1,8 @@
+class_name RallyBullet
 extends Area3D
 
-##@export var direction: Vector3
-var direction = Vector3.FORWARD
-var speed = 50
+var direction: Vector3 = Vector3.FORWARD
+var speed := 30.0
 
 func _ready() -> void:
 	_self_destruction()
