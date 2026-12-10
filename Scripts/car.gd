@@ -7,6 +7,7 @@ signal weapon_status_changed(current_ammo: int, magazine_size: int, status: Stri
 const SPEED_SCALE := 0.12
 const ACCELERATION_SCALE := 0.8
 const HANDLING_SCALE := 0.18
+const MODEL_SCALE := 0.45
 const LATERAL_GRIP_RATE := 14.0
 const MINIMUM_COLLISION_RESPONSE_SPEED := 1.0
 const MINIMUM_DAMAGING_IMPACT_SPEED := 2.0
@@ -58,7 +59,6 @@ func configure(owned_car: OwnedCar) -> void:
 	durability = max_durability
 	_load_car_model(
 		definition.model_scene_path,
-		definition.model_scale,
 		definition.body_color_material_name,
 		owned_car.get_color()
 	)
@@ -67,7 +67,6 @@ func configure(owned_car: OwnedCar) -> void:
 
 func _load_car_model(
 	scene_path: String,
-	model_scale: float,
 	body_color_material_name: String,
 	body_color: Color
 ) -> void:
@@ -88,7 +87,7 @@ func _load_car_model(
 	if model == null:
 		push_error("The configured car model root must be a Node3D: " + scene_path)
 		return
-	model.scale = Vector3(0.45, 0.45, 0.45)
+	model.scale = Vector3.ONE * MODEL_SCALE
 	_apply_body_color(model, body_color_material_name, body_color)
 	visual_root.add_child(model)
 

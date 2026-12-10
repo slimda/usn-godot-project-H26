@@ -23,7 +23,6 @@ var base_handling : float
 var base_armor : float
 
 var model_scene_path: String
-var model_scale := 1.0
 var body_color_material_name: String
 var color_choices: Array[Color] = []
 
