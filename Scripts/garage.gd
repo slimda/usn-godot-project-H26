@@ -66,7 +66,12 @@ func _on_armor_buy_button_pressed() -> void:
 
 func update_ui():
 	var car := GameManager.current_car
-
+	
+	var stats := $CanvasLayer/Control/MainLayout/StatsPanel/StatsContent
+	stats.get_node("EngineBuyButton").text = "UPGRADE ENGINE  /  ₡%d" % (GameManager.UPGRADE_COST )
+	stats.get_node("TireBuyButton").text = "UPGRADE TIRES  /  ₡%d" % (GameManager.UPGRADE_COST )
+	stats.get_node("ArmorBuyButton").text = "UPGRADE ARMOR  /  ₡%d" % (GameManager.UPGRADE_COST )
+	
 	car_name_label.text = car.definition.car_name
 	car_speed_label.text = "TOP SPEED        %d" % roundi(car.get_speed())
 	car_acceleration_label.text = "ACCELERATION     %d" % roundi(car.get_acceleration())

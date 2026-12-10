@@ -2,7 +2,7 @@
 
 extends Node
 
-const UPGRADE_COST := 2000
+const UPGRADE_COST := 10000
 const EASY_RACE := 5000
 const MEDIUM_RACE := 15000
 const HARD_RACE := 45000
@@ -13,7 +13,7 @@ const EASY_TRACK_TILES := 7
 const MEDIUM_TRACK_TILES := 10
 const HARD_TRACK_TILES := 14
 
-var money = 10000
+var money = 9000
 
 var current_car : OwnedCar
 var selected_race_difficulty: int = RaceDifficulty.EASY
@@ -25,7 +25,7 @@ func start_new_game():
 	reset_campaign()
 
 func reset_campaign():
-	money = 10000
+	money = 9000
 	
 	current_car = OwnedCar.new()
 	current_car.definition = CarDatabase.create_vagabond()
@@ -37,16 +37,17 @@ func reset_campaign():
 func get_track_tile_count() -> int:
 	match selected_race_difficulty:
 		RaceDifficulty.EASY:
-			return EASY_TRACK_TILES
+			return EASY_TRACK_TILES + current_race
 		RaceDifficulty.MEDIUM:
-			return MEDIUM_TRACK_TILES
+			return MEDIUM_TRACK_TILES + current_race
 		RaceDifficulty.HARD:
-			return HARD_TRACK_TILES
+			return HARD_TRACK_TILES + current_race
 	push_error("Unknown race difficulty: %d" % selected_race_difficulty)
 	return EASY_TRACK_TILES
 
 func award_race_prize(amount) -> void:
-	money += amount
+	money += amount * (current_race/2)
+	current_race += 1
 
 func purchase_engine_upgrade() -> bool:
 	var car := current_car
