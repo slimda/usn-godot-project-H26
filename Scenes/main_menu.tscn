@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cebkihuwpub7s"]
 
 [ext_resource type="Script" uid="uid://dcibgfj60y6qg" path="res://Scripts/main_menu.gd" id="1_28flt"]
+[ext_resource type="Theme" path="res://Scenes/game_ui_theme.tres" id="2_theme"]
 
 [node name="MainMenu" type="Node" unique_id=24948259]
 script = ExtResource("1_28flt")
@@ -9,37 +10,109 @@ script = ExtResource("1_28flt")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=849590661]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
 
-[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1965259432]
+[node name="Background" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.018, 0.035, 0.055, 1)
+
+[node name="TopLine" type="ColorRect" parent="CanvasLayer/Control"]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 54.0
+offset_right = 170.0
+offset_bottom = 56.0
+color = Color(0.15, 0.82, 0.74, 0.85)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=366262675]
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="CanvasLayer/Control/CenterContainer"]
+custom_minimum_size = Vector2(430, 470)
+layout_mode = 2
+
+[node name="MenuMargin" type="MarginContainer" parent="CanvasLayer/Control/CenterContainer/MenuPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="MenuButtons" type="VBoxContainer" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EyebrowLabel" type="Label" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "COMBAT RACING  /  FIELD TEST 01"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "ROGUE RALLY"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53, 0.66, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "VEHICLE COMBAT SYSTEMS ONLINE"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="NewGameButton" type="Button" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons" unique_id=771591379]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "NEW CAMPAIGN"
+
+[node name="ContinueButton" type="Button" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons" unique_id=809443123]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "CONTINUE  /  NOT AVAILABLE"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons" unique_id=1674316972]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "QUIT"
+
+[node name="FooterLabel" type="Label" parent="CanvasLayer/Control"]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -42.0
+offset_right = 180.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(0.31, 0.45, 0.52, 1)
+theme_override_font_sizes/font_size = 12
+text = "ROGUE RALLY  //  DEVELOPMENT BUILD"
+horizontal_alignment = 1
 
-[node name="NewGameButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=771591379]
-layout_mode = 2
-text = "New Game"
-
-[node name="Continuebutton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=809443123]
-layout_mode = 2
-text = "Continue"
-
-[node name="SettingsButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=1674316972]
-layout_mode = 2
-text = "Settings"
-
-[node name="QuitButton" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=1005251082]
-layout_mode = 2
-text = "Quit"
-
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/Continuebutton" to="." method="_on_continuebutton_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/CenterContainer/MenuPanel/MenuMargin/MenuButtons/QuitButton" to="." method="_on_quit_button_pressed"]
