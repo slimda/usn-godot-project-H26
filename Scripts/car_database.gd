@@ -113,7 +113,7 @@ static func create_wraith() -> CarDefinition:
 	
 	car.car_name = "Wraith"
 	
-	car.purchase_price = 100000
+	car.purchase_price = 1000000
 	car.progression_rank = 5
 
 	car.base_speed = 150
@@ -137,7 +137,7 @@ static func create_deliverator() -> CarDefinition:
 	
 	car.car_name = "Deliverator"
 	
-	car.purchase_price = 1000000
+	car.purchase_price = 10000000
 	car.progression_rank = 6
 
 	car.base_speed = 165

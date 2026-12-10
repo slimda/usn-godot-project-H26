@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b2xblftssxpb8" path="res://Scripts/bullet.gd" id="1_oduel"]
 [sub_resource type="SphereMesh" id="SphereMesh_bullet"]
-radius = 0.05
-height = 0.1
+radius = 0.065
+height = 0.13
 
 [sub_resource type="StandardMaterial3D" id="Material_bullet"]
 albedo_color = Color(1, 0.36, 0.08, 1)
@@ -11,7 +11,7 @@ emission_enabled = true
 emission = Color(1, 0.15, 0.02, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bullet"]
-radius = 0.05
+radius = 0.065
 
 [node name="Bullet" type="Area3D" unique_id=378740067]
 script = ExtResource("1_oduel")
@@ -22,3 +22,6 @@ mesh = SubResource("SphereMesh_bullet")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_bullet")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

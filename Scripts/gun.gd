@@ -15,6 +15,7 @@ const BULLET_SCENE = preload("res://Scenes/bullet.tscn")
 var current_ammo := MAGAZINE_SIZE
 var weapon_active := false
 var awaiting_shoot_release := false
+var shooter: Node3D
 
 func _ready() -> void:
 	reload_timer.timeout.connect(_on_reload_finished)
@@ -43,6 +44,7 @@ func _physics_process(_delta: float) -> void:
 func fire() -> void:
 	var bullet := BULLET_SCENE.instantiate() as RallyBullet
 	bullet.direction = -bullet_start_marker.global_basis.z.normalized()
+	bullet.shooter = shooter
 	bullet.scale = global_transform.basis.get_scale()
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = bullet_start_marker.global_position

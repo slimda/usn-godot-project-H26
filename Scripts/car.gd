@@ -4,12 +4,15 @@ extends CharacterBody3D
 signal durability_changed(current: float, maximum: float)
 signal weapon_status_changed(current_ammo: int, magazine_size: int, status: String, progress: float)
 
-const SPEED_SCALE := 0.25
-const ACCELERATION_SCALE := 1.2
+const SPEED_SCALE := 0.12
+const ACCELERATION_SCALE := 0.8
 const HANDLING_SCALE := 0.18
 const LATERAL_GRIP_RATE := 14.0
-const MINIMUM_DAMAGING_IMPACT_SPEED := 5.0
-const COLLISION_DAMAGE_SCALE := 0.1
+const MINIMUM_COLLISION_RESPONSE_SPEED := 1.0
+const MINIMUM_DAMAGING_IMPACT_SPEED := 2.0
+const COLLISION_STOP_RATIO := 0.75
+const COLLISION_BOUNCE_SCALE := 0.35
+const COLLISION_DAMAGE_SCALE := 0.15
 const COLLISION_COOLDOWN := 0.75
 
 @onready var visual_root: Node3D = $VisualRoot
@@ -30,6 +33,9 @@ var max_durability := 100.0
 var durability := 100.0
 var race_active := false
 var collision_cooldown := 0.0
+
+func _ready() -> void:
+	add_to_group("damageable")
 
 func configure(owned_car: OwnedCar) -> void:
 	if owned_car == null or owned_car.definition == null:
@@ -150,34 +156,68 @@ func _physics_process(delta: float) -> void:
 	var impact_velocity := velocity
 	move_and_slide()
 
+	var collision_velocity := impact_velocity
 	for collision_index in range(get_slide_collision_count()):
 		var collision := get_slide_collision(collision_index)
-		_apply_collision_damage(collision.get_normal(), impact_velocity)
-		
+		collision_velocity = _resolve_collision(collision.get_normal(), collision_velocity)
+
+func _resolve_collision(collision_normal: Vector3, impact_velocity: Vector3) -> Vector3:
+	if collision_normal.is_zero_approx():
+		return impact_velocity
+
+	var normal := collision_normal.normalized()
+	if absf(normal.y) >= 0.7:
+		return impact_velocity
+
+	var impact_speed := maxf(0.0, -impact_velocity.dot(normal))
+	if impact_speed <= MINIMUM_COLLISION_RESPONSE_SPEED:
+		return impact_velocity
+
+	_apply_collision_damage(impact_speed)
+	if durability <= 0.0:
+		return Vector3.ZERO
+
+	var normal_speed_ratio := impact_speed / maxf(impact_velocity.length(), 0.001)
+	var resolved_velocity := Vector3.ZERO
+	if normal_speed_ratio < COLLISION_STOP_RATIO:
+		resolved_velocity = impact_velocity.slide(normal) + normal * impact_speed * COLLISION_BOUNCE_SCALE
+
+	var forward_direction := -global_transform.basis.z.normalized()
+	var right_direction := global_transform.basis.x.normalized()
+	forward_speed = clampf(
+		resolved_velocity.dot(forward_direction),
+		-max_reverse_speed,
+		max_forward_speed
+	)
+	lateral_speed = resolved_velocity.dot(right_direction)
+	velocity = forward_direction * forward_speed + right_direction * lateral_speed
+	return velocity
 
 func _apply_lateral_grip(delta: float) -> void:
 	lateral_speed *= exp(-LATERAL_GRIP_RATE * grip * delta)
 
-func _apply_collision_damage(collision_normal: Vector3, impact_velocity: Vector3) -> void:
-	if collision_cooldown > 0.0 or collision_normal.is_zero_approx():
+func _apply_collision_damage(impact_speed: float) -> void:
+	if collision_cooldown > 0.0:
 		return
 
-	var normal := collision_normal.normalized()
-	if absf(normal.y) >= 0.7:
-		return
-
-	var impact_speed := maxf(0.0, -impact_velocity.dot(normal))
 	if impact_speed <= MINIMUM_DAMAGING_IMPACT_SPEED:
 		return
 
 	collision_cooldown = COLLISION_COOLDOWN
-	durability = maxf(0.0, durability - impact_speed * COLLISION_DAMAGE_SCALE)
+	take_damage(impact_speed * COLLISION_DAMAGE_SCALE)
+
+func take_damage(amount: float) -> void:
+	if amount <= 0.0 or durability <= 0.0:
+		return
+
+	durability = maxf(0.0, durability - amount)
 	durability_changed.emit(durability, max_durability)
 	if durability == 0.0:
 		set_race_active(false)
 
 func load_gun() -> void:
 	var gun := Gun.instantiate() as GunController
+	gun.shooter = self
 	gun.weapon_status_changed.connect(_on_weapon_status_changed)
 	GunMarker.add_child(gun)
 	gun.set_weapon_active(race_active)
