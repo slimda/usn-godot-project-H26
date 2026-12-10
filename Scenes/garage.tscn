@@ -292,7 +292,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.43, 0.98, 0.83, 1)
-text = "ENTER THE RACE"
+text = "NEXT RACE"
 
 [node name="MainMenuSpacer" type="Control" parent="CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent"]
 custom_minimum_size = Vector2(0, 4)
@@ -302,6 +302,81 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "RETURN TO MAIN MENU"
+
+[node name="RaceSelectionOverlay" type="Control" parent="CanvasLayer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="CanvasLayer/Control/RaceSelectionOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.005, 0.012, 0.02, 0.82)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control/RaceSelectionOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RaceSelectionPanel" type="PanelContainer" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="RaceSelectionContent" type="VBoxContainer" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RaceSelectionEyebrow" type="Label" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "RACE CONTROL  /  SELECT YOUR CHALLENGE"
+
+[node name="RaceSelectionTitle" type="Label" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "CHOOSE A TRACK"
+
+[node name="RaceSelectionDescription" type="Label" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.64, 0.7, 1)
+text = "Longer tracks and higher-tier opponents bring greater rewards."
+autowrap_mode = 3
+
+[node name="EasyRaceButton" type="Button" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "EASY  /  SHORT TRACK  /  DERVISH TIER 2  /  ₡5,000"
+
+[node name="MediumRaceButton" type="Button" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "MEDIUM  /  MID-LENGTH TRACK  /  SHRIEKER TIER 4  /  ₡15,000"
+
+[node name="HardRaceButton" type="Button" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "HARD  /  LONG TRACK  /  DELIVERATOR TIER 6  /  ₡45,000"
+
+[node name="CancelRaceSelectionButton" type="Button" parent="CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "CANCEL"
 
 [connection signal="pressed" from="CanvasLayer/Control/TopBar/MainMenuButton" to="." method="_on_quit_to_menu_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/MainLayout/StatsPanel/StatsContent/EngineBuyButton" to="." method="_on_engine_buy_button_pressed"]

@@ -19,6 +19,12 @@ var preview_car: RallyCar
 @onready var car_buy_button: Button = $CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection/CarBuyButton
 @onready var car_previous_button: Button = $CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection/CarPreviousButton
 @onready var car_next_button: Button = $CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/CarSelection/CarNextButton
+@onready var start_race_button: Button = $CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/StartRaceButton
+@onready var race_selection_overlay: Control = $CanvasLayer/Control/RaceSelectionOverlay
+@onready var easy_race_button: Button = $CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent/EasyRaceButton
+@onready var medium_race_button: Button = $CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent/MediumRaceButton
+@onready var hard_race_button: Button = $CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent/HardRaceButton
+@onready var cancel_race_selection_button: Button = $CanvasLayer/Control/RaceSelectionOverlay/CenterContainer/RaceSelectionPanel/RaceSelectionContent/CancelRaceSelectionButton
 @onready var color_swatches: HBoxContainer = $CanvasLayer/Control/MainLayout/ConfigPanel/ConfigContent/ColorSwatches
 @onready var preview_root: Node3D = $CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport/PreviewWorld/PreviewCarRoot
 @onready var preview_camera: Camera3D = $CanvasLayer/Control/MainLayout/PreviewPanel/PreviewContent/PreviewViewportContainer/SubViewport/PreviewWorld/Camera3D
@@ -38,6 +44,10 @@ func _ready():
 	update_ui()
 	_update_color_swatches()
 	_refresh_vehicle_preview()
+	easy_race_button.pressed.connect(_on_easy_race_button_pressed)
+	medium_race_button.pressed.connect(_on_medium_race_button_pressed)
+	hard_race_button.pressed.connect(_on_hard_race_button_pressed)
+	cancel_race_selection_button.pressed.connect(_on_cancel_race_selection_button_pressed)
 	preview_camera.position = Vector3(4.2, 1.8, 0.0)
 	preview_camera.look_at(Vector3(0.0, 0.55, 0.0), Vector3.UP)
 	preview_camera.current = true
@@ -74,7 +84,25 @@ func update_ui():
 	]
 
 func _on_start_race_button_pressed() -> void:
+	race_selection_overlay.show()
+	easy_race_button.grab_focus()
+
+func _on_easy_race_button_pressed() -> void:
+	_start_race(GameManager.RaceDifficulty.EASY)
+
+func _on_medium_race_button_pressed() -> void:
+	_start_race(GameManager.RaceDifficulty.MEDIUM)
+
+func _on_hard_race_button_pressed() -> void:
+	_start_race(GameManager.RaceDifficulty.HARD)
+
+func _start_race(difficulty: int) -> void:
+	GameManager.selected_race_difficulty = difficulty
 	get_tree().change_scene_to_file("res://Scenes/main_race.tscn")
+
+func _on_cancel_race_selection_button_pressed() -> void:
+	race_selection_overlay.hide()
+	start_race_button.grab_focus()
 
 func _on_quit_to_menu_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")

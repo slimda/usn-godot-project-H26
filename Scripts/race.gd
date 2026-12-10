@@ -59,7 +59,13 @@ func _ready() -> void:
 
 func _spawn_opponent(forward: Vector3) -> void:
 	var opponent_owned_car := OwnedCar.new()
-	opponent_owned_car.definition = CarDatabase.create_dervish()
+	match GameManager.selected_race_difficulty:
+		GameManager.RaceDifficulty.MEDIUM:
+			opponent_owned_car.definition = CarDatabase.create_shrieker()
+		GameManager.RaceDifficulty.HARD:
+			opponent_owned_car.definition = CarDatabase.create_deliverator()
+		_:
+			opponent_owned_car.definition = CarDatabase.create_dervish()
 
 	opponent_car = CAR_SCENE.instantiate() as RallyCar
 	opponent_car.scale = player_car.scale
@@ -134,7 +140,14 @@ func _finish_race(player_won: bool) -> void:
 	player_car.set_race_active(false)
 	opponent_car.set_race_active(false)
 	if player_won:
-		var prize: int = GameManager.EASY_RACE
+		var prize: int
+		match GameManager.selected_race_difficulty:
+			GameManager.RaceDifficulty.MEDIUM:
+				prize = GameManager.MEDIUM_RACE
+			GameManager.RaceDifficulty.HARD:
+				prize = GameManager.HARD_RACE
+			_:
+				prize = GameManager.EASY_RACE
 		GameManager.award_race_prize(prize)
 		status_label.text = "RACE COMPLETE"
 		victory_title.text = "RACE COMPLETE"
