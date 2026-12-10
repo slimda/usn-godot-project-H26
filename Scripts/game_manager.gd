@@ -9,8 +9,8 @@ const HARD_RACE := 45000
 
 enum RaceDifficulty { EASY, MEDIUM, HARD }
 
-const EASY_TRACK_TILES := 7
-const MEDIUM_TRACK_TILES := 10
+const EASY_TRACK_TILES := 4
+const MEDIUM_TRACK_TILES := 7
 const HARD_TRACK_TILES := 14
 
 var money = 9000
@@ -46,7 +46,7 @@ func get_track_tile_count() -> int:
 	return EASY_TRACK_TILES
 
 func award_race_prize(amount) -> void:
-	money += amount * (current_race/2)
+	money += amount + (current_race*3000)
 	current_race += 1
 
 func purchase_engine_upgrade() -> bool:
