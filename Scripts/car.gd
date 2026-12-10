@@ -75,7 +75,7 @@ func _load_car_model(
 	if model == null:
 		push_error("The configured car model root must be a Node3D: " + scene_path)
 		return
-	model.scale = Vector3.ONE * model_scale
+	model.scale = Vector3(0.45, 0.45, 0.45)
 	_apply_body_color(model, body_color_material_name, body_color)
 	visual_root.add_child(model)
 

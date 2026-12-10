@@ -6,18 +6,32 @@ extends Node
 @onready var start_button = $CanvasLayer/Control/VBoxContainer/StartRaceButton
 @onready var end_button = $CanvasLayer/Control/VBoxContainer/EndRaceButton
 @onready var return_button = $CanvasLayer/Control/VBoxContainer/ReturnToGarageButton
-@onready var player_car: RallyCar = $World/Car
+@onready var player_car: RallyCar = $Car
+
+@onready var mapgen = $MapGen
 
 var race_started := false
 var race_finished := false
+var race_checkpoint := false
 
 func _ready():
+	var start_tile: MapTile = mapgen.start_tile
+	var grid_mark: MeshInstance3D = start_tile.get_node("Node3D/MeshInstance3D6")
+	var forward: Vector3 = start_tile.global_transform.basis.x.normalized()
+	start_tile.get_node("Goal").body_entered.connect(_on_goal_body_entered)
+	mapgen.checkpoint_reached.connect(_on_checkpoint_reached)
+	player_car.global_position = grid_mark.global_position - forward * 0.15 
+	player_car.look_at(player_car.global_position + forward, Vector3.UP)
+	
+	start_button.pressed.connect(_on_start_race_button_pressed)
+	end_button.pressed.connect(_on_end_race_button_pressed)
+	return_button.pressed.connect(_on_return_to_garage_button_pressed)
 	player_car.configure(GameManager.current_car)
 	player_car.durability_changed.connect(_on_durability_changed)
 	status_label.text = "Race not started"
 	end_button.visible = false
 	return_button.visible = false
-
+	
 func _on_start_race_button_pressed() -> void:
 	if race_started or race_finished:
 		return
@@ -33,9 +47,14 @@ func _on_end_race_button_pressed() -> void:
 	_finish_race(false)
 
 func _on_goal_body_entered(body: Node3D) -> void:
-	if body != player_car or not race_started or race_finished:
+	if body != player_car or not race_checkpoint or not race_started or race_finished:
 		return
 	_finish_race(true)
+
+func _on_checkpoint_reached(body: Node3D) -> void:
+	if body != player_car or not race_started or race_finished:
+		return
+	race_checkpoint = true
 
 func _finish_race(completed: bool) -> void:
 	race_finished = true

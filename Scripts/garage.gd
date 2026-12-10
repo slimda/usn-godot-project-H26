@@ -81,7 +81,7 @@ func update_ui():
 	$CanvasLayer/Control/HBoxContainer/StatsPanel/CurrentUpgrades/ArmorLabel.text = "Armor: " + str(GameManager.current_car.armor_upgrades) + "/" + str(GameManager.current_car.definition.max_armor_upgrades)
 
 func _on_start_race_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/race.tscn")
+	get_tree().change_scene_to_file("res://Scenes/main_race.tscn")
 
 func _on_quit_to_menu_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
