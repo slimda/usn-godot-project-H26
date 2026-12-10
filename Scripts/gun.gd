@@ -33,17 +33,26 @@ func _physics_process(_delta: float) -> void:
 		return
 	if not Input.is_action_just_pressed("shoot"):
 		return
+
+	try_fire()
+
+func try_fire(direction: Vector3 = Vector3.ZERO) -> void:
+	if not weapon_active:
+		return
 	if not reload_timer.is_stopped() or not shot_cooldown.is_stopped():
 		return
 	if current_ammo <= 0:
 		_start_reload()
 		return
 
-	fire()
+	fire(direction)
 
-func fire() -> void:
+func fire(direction: Vector3 = Vector3.ZERO) -> void:
 	var bullet := BULLET_SCENE.instantiate() as RallyBullet
-	bullet.direction = -bullet_start_marker.global_basis.z.normalized()
+	if direction.is_zero_approx():
+		bullet.direction = -bullet_start_marker.global_basis.z.normalized()
+	else:
+		bullet.direction = direction.normalized()
 	bullet.shooter = shooter
 	bullet.scale = global_transform.basis.get_scale()
 	get_tree().current_scene.add_child(bullet)

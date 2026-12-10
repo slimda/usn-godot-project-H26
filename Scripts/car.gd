@@ -14,6 +14,7 @@ const COLLISION_STOP_RATIO := 0.75
 const COLLISION_BOUNCE_SCALE := 0.35
 const COLLISION_DAMAGE_SCALE := 0.15
 const COLLISION_COOLDOWN := 0.75
+const CAR_COLLISION_PUSH_SCALE := 0.35
 
 @onready var visual_root: Node3D = $VisualRoot
 @onready var GunMarker: Marker3D = $gunMarker
@@ -177,9 +178,18 @@ func _physics_process(delta: float) -> void:
 	var collision_velocity := impact_velocity
 	for collision_index in range(get_slide_collision_count()):
 		var collision := get_slide_collision(collision_index)
-		collision_velocity = _resolve_collision(collision.get_normal(), collision_velocity)
+		var other_car := collision.get_collider() as RallyCar
+		collision_velocity = _resolve_collision(
+			collision.get_normal(),
+			collision_velocity,
+			other_car
+		)
 
-func _resolve_collision(collision_normal: Vector3, impact_velocity: Vector3) -> Vector3:
+func _resolve_collision(
+	collision_normal: Vector3,
+	impact_velocity: Vector3,
+	other_car: RallyCar = null
+) -> Vector3:
 	if collision_normal.is_zero_approx():
 		return impact_velocity
 
@@ -187,11 +197,16 @@ func _resolve_collision(collision_normal: Vector3, impact_velocity: Vector3) -> 
 	if absf(normal.y) >= 0.7:
 		return impact_velocity
 
-	var impact_speed := maxf(0.0, -impact_velocity.dot(normal))
+	var relative_velocity := impact_velocity
+	if other_car != null:
+		relative_velocity -= other_car.velocity
+	var impact_speed := maxf(0.0, -relative_velocity.dot(normal))
 	if impact_speed <= MINIMUM_COLLISION_RESPONSE_SPEED:
 		return impact_velocity
 
 	_apply_collision_damage(impact_speed)
+	if other_car != null and get_instance_id() < other_car.get_instance_id():
+		other_car.apply_vehicle_collision(-normal, impact_speed)
 	if durability <= 0.0:
 		return Vector3.ZERO
 
@@ -210,6 +225,26 @@ func _resolve_collision(collision_normal: Vector3, impact_velocity: Vector3) -> 
 	lateral_speed = resolved_velocity.dot(right_direction)
 	velocity = forward_direction * forward_speed + right_direction * lateral_speed
 	return velocity
+
+func apply_vehicle_collision(direction: Vector3, impact_speed: float) -> void:
+	if not race_active or durability <= 0.0:
+		return
+
+	var horizontal_direction := Vector3(direction.x, 0.0, direction.z).normalized()
+	if horizontal_direction.is_zero_approx():
+		return
+
+	var impulse := horizontal_direction * impact_speed * CAR_COLLISION_PUSH_SCALE
+	var forward_direction := -global_transform.basis.z.normalized()
+	var right_direction := global_transform.basis.x.normalized()
+	forward_speed = clampf(
+		forward_speed + impulse.dot(forward_direction),
+		-max_reverse_speed,
+		max_forward_speed
+	)
+	lateral_speed += impulse.dot(right_direction)
+	velocity = forward_direction * forward_speed + right_direction * lateral_speed
+	_apply_collision_damage(impact_speed)
 
 func _apply_lateral_grip(delta: float) -> void:
 	lateral_speed *= exp(-LATERAL_GRIP_RATE * grip * delta)

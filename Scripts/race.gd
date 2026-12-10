@@ -10,6 +10,7 @@ const CAR_SCENE := preload("res://Scenes/car.tscn")
 @onready var start_overlay: Control = $CanvasLayer/Control/StartOverlay
 @onready var cancel_button: Button = $CanvasLayer/Control/CancelRaceButton
 @onready var victory_overlay: Control = $CanvasLayer/Control/VictoryOverlay
+@onready var victory_title: Label = $CanvasLayer/Control/VictoryOverlay/CenterContainer/VictoryPanel/VictoryContent/VictoryTitle
 @onready var victory_prize_label: Label = $CanvasLayer/Control/VictoryOverlay/CenterContainer/VictoryPanel/VictoryContent/VictoryPrizeLabel
 @onready var return_button: Button = $CanvasLayer/Control/VictoryOverlay/CenterContainer/VictoryPanel/VictoryContent/ReturnToGarageButton
 @onready var weapon_status_label: Label = $CanvasLayer/Control/WeaponPanel/WeaponContent/WeaponStatusLabel
@@ -20,7 +21,8 @@ const CAR_SCENE := preload("res://Scenes/car.tscn")
 
 var race_started := false
 var race_finished := false
-var race_checkpoint := false
+var player_checkpoint_reached := false
+var opponent_checkpoint_reached := false
 var countdown_active := false
 var countdown_remaining := 3
 var opponent_car: RallyCar
@@ -63,7 +65,6 @@ func _spawn_opponent(forward: Vector3) -> void:
 	opponent_car.scale = player_car.scale
 	add_child(opponent_car)
 	opponent_car.configure(opponent_owned_car)
-	opponent_car.set_weapon_enabled(false)
 
 	var right := forward.cross(Vector3.UP).normalized()
 	opponent_car.global_position = player_car.global_position + right * 0.22
@@ -72,7 +73,7 @@ func _spawn_opponent(forward: Vector3) -> void:
 	opponent_driver = RallyAIDriver.new()
 	opponent_driver.name = "OpponentDriver"
 	add_child(opponent_driver)
-	opponent_driver.configure(opponent_car, mapgen.waypoints)
+	opponent_driver.configure(opponent_car, mapgen.waypoints, player_car)
 
 func _on_start_race_button_pressed() -> void:
 	if race_started or race_finished or countdown_active:
@@ -113,23 +114,35 @@ func _on_cancel_race_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/garage.tscn")
 
 func _on_goal_body_entered(body: Node3D) -> void:
-	if body != player_car or not race_checkpoint or not race_started or race_finished:
+	if not race_started or race_finished:
 		return
-	_finish_race()
+	if body == player_car and player_checkpoint_reached:
+		_finish_race(true)
+	elif body == opponent_car and opponent_checkpoint_reached:
+		_finish_race(false)
 
 func _on_checkpoint_reached(body: Node3D) -> void:
-	if body != player_car or not race_started or race_finished:
+	if not race_started or race_finished:
 		return
-	race_checkpoint = true
+	if body == player_car:
+		player_checkpoint_reached = true
+	elif body == opponent_car:
+		opponent_checkpoint_reached = true
 
-func _finish_race() -> void:
+func _finish_race(player_won: bool) -> void:
 	race_finished = true
 	player_car.set_race_active(false)
 	opponent_car.set_race_active(false)
-	var prize: int = GameManager.EASY_RACE
-	GameManager.award_race_prize(prize)
-	status_label.text = "RACE COMPLETE"
-	victory_prize_label.text = "₡%d  /  PRIZE AWARDED" % prize
+	if player_won:
+		var prize: int = GameManager.EASY_RACE
+		GameManager.award_race_prize(prize)
+		status_label.text = "RACE COMPLETE"
+		victory_title.text = "RACE COMPLETE"
+		victory_prize_label.text = "₡%d  /  PRIZE AWARDED" % prize
+	else:
+		status_label.text = "RACE LOST"
+		victory_title.text = "RACE LOST"
+		victory_prize_label.text = "OPPONENT CROSSED THE FINISH FIRST"
 	cancel_button.hide()
 	victory_overlay.show()
 
